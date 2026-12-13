@@ -1,0 +1,71 @@
+\section{Numerical scale and interpretation}\label{sec:discussion}
+
+\subsection{Two reference values}
+The numerical values below concern the explicit formula
+\eqref{eq:main}. The sharper asymptotic estimate \eqref{eq:rate}
+has no optimized prefactor here. For $C_q=250+255/\sqrt k$ and $C_D<L\le B_*$ let $t_*$ solve
+$C_D+C_q t_*\log^{3/2}(4/t_*)=L$ in $(0,10^{-3})$. Section~1
+gives uniqueness. Strict improvement requires both
+$u<k t_*^3$ and $w<t_*^2$ for this formula.
+The comparisons below use the numerical value reported by Lewin,
+Lieb and Seiringer \cite[Theorem~1, Remark~2, Table~4 and (79)]{LLS}
+and the more recent value reported by Ye Li \cite{YL,YLdata}.
+The latter is the indirect-energy value, distinct from the smaller
+exchange-only coefficient. The comparisons evaluate the formula
+at the reported inputs. They do not certify the external optimizations.
+The analytic result with $B_*$ in Section~\ref{sec:coulomb} is
+independent of both computations.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.2pt}
+\input{thresholds}
+\end{center}
+The entries are rounded, so threshold comparisons near equality
+should use the defining equation. For $q=2$, $u=10^{-18}$ and
+$w=10^{-12}$, both choices give $0.761970$ to six decimal places.
+These dimensionless inputs illustrate the formula. The small
+thresholds limit its direct use in materials calculations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.99\linewidth]{envelope.pdf}
+\caption{Analytical coefficient $\mathcal F_q$ for $u/k\le w^{3/2}$.
+In each panel the dot marks $w=t_*^2$ for $q=2$, the example
+in Section~\ref{sec:single}. The curves use the same parameters as
+the table and contain no experimental or simulation data.}
+\label{fig:regime}
+\end{figure}
+
+\subsection{Interpretation in density functional theory}
+
+Our estimate concerns a prescribed interacting state. To relate it
+to density functional theory, let $\mathcal T=\int T$ and suppose a
+constrained-search minimizer $\Psi_\rho$ exists for the sum of the
+physical kinetic and Coulomb energies. Define $\mathcal T_s[\rho]$
+by the ensemble constrained search
+\[
+ \mathcal T_s[\rho]=\inf_{\substack{0\le\gamma\le1,\ \Tr\gamma=N\\
+                  \rho_\gamma=\rho}}\Tr(-\Delta\gamma)
+\]
+over one-body matrices of finite kinetic energy, with spin trace
+in $\rho_\gamma$. This class contains the one-body matrix
+of $\Psi_\rho$. Subtracting the reference kinetic and Hartree energies
+in atomic units gives
+\[
+ E_{\rm xc}[\rho]=
+ \tfrac12\big(\mathcal T[\Psi_\rho]-\mathcal T_s[\rho]\big)
+ + E_{\rm ind}[\Psi_\rho]\ge E_{\rm ind}[\Psi_\rho].
+\]
+The excess $w$ still involves the interacting state's kinetic
+density. A substitution of Kohn--Sham orbital data, or a restriction
+to determinant minimizers for $\mathcal T_s$, would require further
+justification. The pure states of Section~\ref{sec:sharp} test
+uniform inequalities. No ground-state property is assumed or proved.
+
+\subsection{What remains open}
+The signed covariance estimate removes the radius logarithm. The
+remaining square root of a logarithm is necessary in the kinetic
+regime by \eqref{eq:modulus}. Determining the optimal leading
+coefficient, isolating the dependence on $u$ when $w$ is negligible,
+and removing boundary costs from local interpolation remain separate
+questions.

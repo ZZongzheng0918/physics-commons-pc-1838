@@ -1,0 +1,4 @@
+two-sided deficit, analytic fallback and zero-current example PASS
+two packet sums (m=1,...,500) and rational lower coefficient > 1/250 PASS
+rational majorants PASS
+transfer < 70.394359    integrated terms < 1205.203321, 261.707497, 253.319120

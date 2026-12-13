@@ -1,0 +1,78 @@
+\section{Continuous localization by density}\label{sec:levels}
+
+We prove Theorem~\ref{thm:global} for $0<t\le 10^{-3}$. We may take any such
+$t$ satisfying $u\le kt^3$ and $w\le t^2$. The case of zero density is trivial,
+and a nonzero integrable density on all of space cannot have zero total
+variation. Set $\delta=8t$ and $\Lambda=\log(4/t)$. In particular $\Lambda>8$
+and $k<4$.
+
+\subsection{A resolution on the logarithmic scale}
+Let $\phi$ be one on $[-1/2,1/2]$, zero outside $[-1,1]$, and linear
+on the two intervening intervals. At level $\ell\in\R$ use the variables
+\[
+ a=e^\ell,\quad z=a^{1/3}x,\quad b(z)=\rho(x)/a,\quad
+ U_\ell(z)=a^{-1/2}U(x),\quad d\nu(\ell)=\frac{a^{1/3}}{\delta I}\,d\ell.
+\]
+Here $U$ is the marginal field above. Let $\gamma_\ell$ be
+the dilated one-body density matrix. By the Pauli principle it is a
+positive contraction. Write
+\[
+ \chi(z)=\phi(\log b(z)/\delta),\qquad
+ G_\ell=\{z:|\log b(z)|\le\delta/2\},\qquad
+ W_\ell=\chi U_\ell,\qquad \Gamma_\ell=\chi\gamma_\ell\chi .
+\]
+At zero density we set $\chi=0$ and exclude the point from $G_\ell$.
+The suppressed level labels in $b,\chi$ and later operators are understood.
+The field $W_\ell$ represents $\Gamma_\ell\le\chi^2$.
+In particular $|W_\ell|\le e^{\delta/2}$.
+
+For $p\ge0$ and nonnegative measurable $G$, Tonelli and the
+changes of variables $z=a^{1/3}x$,
+$v=(\log\rho(x)-\ell)/\delta$ give
+\begin{equation}\label{eq:levels}
+ \int d\nu\int\chi^2 b^p G(a^{-1/3}z)\,dz
+ =\left(\int_{-1}^1\phi(v)^2 e^{(p-4/3)\delta v}\,dv\right)
+ \int G\,d\mu .
+\end{equation}
+Indeed $a^{4/3}b^p=\rho^{4/3}e^{(p-4/3)\delta v}$ on the active set.
+Take $G=1$.
+Denote the values for $p=0$ and $p=1$ by $A$ and $M$.
+By evenness the value for $p=5/3$ is also $M$. The same formula with
+the plateau indicator in place of $\phi^2$ gives $J=\int |G_\ell|\,d\nu$
+at $p=0$. We shall use
+\begin{equation}\label{eq:mass}
+ 1\le J\le1.01,\qquad 4/3\le M\le A\le1.36,\qquad
+ 0\le A-M\le 0.2\delta^2 .
+\end{equation}
+Indeed $\int\phi^2=4/3$, $\int v^2\phi^2=13/60$ and
+$\cosh x-1\le x^2\cosh(x)/2$. The equality of the two moments for
+$p=1,5/3$ is important. A first-order loss here would propagate through
+the kinetic estimate.
+
+\subsection{An integrable gradient remainder}
+Truncate $\chi\nabla U_\ell$ radially in its Hilbert space to norm
+$\sqrt K\,\chi b^{5/6}$, leaving smaller vectors unchanged. Call the
+result $D_\ell$ and set $B_\ell=\nabla W_\ell-D_\ell$. Write
+$\deficit=\int(1-R)_+\,d\mu$. At points of positive density,
+$|D_\ell|^2=K\chi^2b^{5/3}\min(R(x),1)$ since
+$\nabla_z U_\ell=a^{-5/6}\nabla_x U$. Both sides vanish off the
+active set. Thus \eqref{eq:levels} with $p=5/3$ gives
+\begin{align}
+ \int\|D_\ell\|_2^2\,d\nu&= KM(1-\deficit),\notag\\
+ \mathcal B:=\int\|B_\ell\|_1\,d\nu&
+ \le e^{\delta/2}\left(\tfrac32\sqrt K w+2u/\delta\right)
+ \le 1.43 k t^2,\label{eq:grad}\\
+ U_*:=\int\|\nabla\chi^2\|_1\,d\nu
+ &\le 2 e^\delta u/\delta\le 0.26 k t^2 .\label{eq:tv}
+\end{align}
+Indeed the excess norm is $\sqrt K\,\chi b^{5/6}(\sqrt{R(x)}-1)_+$.
+Use \eqref{eq:levels} with one power of $\phi$ and $\int\phi=3/2$.
+For the other contribution, $\sqrt b\,|\nabla_z\chi|$, use
+$\nabla_z\chi=\phi'(v)a^{-1/3}\nabla_x\log\rho/\delta$ and
+$a\sqrt b=\rho e^{-\delta v/2}$. Both $\phi$ and $\phi^2$ have total
+variation two. For $\chi^2$ the analogous factor is
+$a=\rho e^{-\delta v}$. These estimates use an integrated first
+power of the remainder, without a bound on total kinetic energy
+uniform over the states. The chain rules are justified at each level by clamping
+the logarithm to its active interval. The amplitude is bounded on the
+transition set and Sobolev locality applies at its endpoints.

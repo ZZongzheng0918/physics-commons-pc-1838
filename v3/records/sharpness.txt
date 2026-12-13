@@ -1,0 +1,5 @@
+packet gradient ratio and L2 moment for 150 even sizes PASS
+D_* 0.014631217854, ratio 0.004627024932, w0 4.73876837078e-07, t_global 0.000486763205819
+paired cube lower expression 1.70806639163e-06, two-cube lower expression 8.54033195815e-07
+L=1.5765 limiting localized coefficient 1.1575293832
+L=1.5342 limiting localized coefficient 1.1363793832

@@ -1,0 +1,109 @@
+\section{Removing the cutoff and optimizing the phase}\label{sec:extended}
+
+\subsection{Normal states of unbounded particle count}
+
+On the full fermionic Fock space let the state be positive, normal
+and normalized, with $N=\EE\mathcal N<\infty$ and
+$\mathcal T=\int T<\infty$, where $\mathcal N$ counts particles.
+The direct-sum marginal in Section~1 is still in $H^1$ by these two
+bounds, so all the one-body integrals and the Hartree energy remain
+finite. Pair energy may be infinite, in which case the energy lower
+bounds are automatic.
+
+Dephase in particle number and replace the part above sector $n$
+by its trace times the vacuum projection. Denote the resulting
+densities by $\rho_n,T_n$. These increase to $\rho,T$ a.e., and
+\[
+ \|\nabla(\rho-\rho_n)\|_1\le
+ 2\sqrt{\left(N-\int\rho_n\right)
+         \left(\mathcal T-\int T_n\right)}\longrightarrow0
+\]
+by the marginal estimate for the discarded sectors. Thus $I_n\to I$
+and $u_n\to u$ off vacuum. For $w_n$ use domination by
+$\sqrt{\rho T/K}$ before division by $I_n$. For the integrated
+kinetic deficit use domination by $\rho^{4/3}$ and pointwise
+convergence where $\rho>0$. Both pair and Hartree terms converge
+separately by monotone convergence. This proves \eqref{eq:main}
+by continuity. For \eqref{eq:rate} pass to the limit for
+$t<10^{-3}$ and enlarge $A_q$ if necessary so that the density-only
+bound implies it at $t=10^{-3}$. This finishes Theorem~\ref{thm:global}.
+
+For later use, if $u_i\to u\le kt^3$ and $w_i\to w\le t^2$ for
+finite-cutoff states, keep $\delta=8t$ fixed even if their own
+parameters exceed the threshold. Before the last numerical estimates
+in \eqref{eq:grad} and \eqref{eq:Z} we have
+\begin{equation}\label{eq:fixed}
+ \tfrac35 M\deficit^{(i)}\le
+ \tfrac25(A-M)+76 e^\delta
+       \left(\tfrac32\sqrt K w_i+2u_i/\delta\right)/k .
+\end{equation}
+This inequality only uses $Z\ge0$ and is valid for any $u_i,w_i$.
+Its right side has limit at most $120t^2$ by the same scalar bounds.
+Thus $\limsup_i\deficit^{(i)}\le150t^2$. Applying this first to the
+sector truncations proves Corollary~\ref{cor:stability} including its
+endpoint, and also \eqref{eq:fixed} for the full state class.
+
+\subsection{Common phases}
+
+Let $\jd=\operatorname{Im}\langle U,\nabla U\rangle$, $v=\jd/\rho$
+on positive density and $v=0$ elsewhere. Put
+$T_{\rm int}=T-\rho|v|^2\ge0$ by Cauchy--Schwarz, and define
+$R_{\rm int},w_{\rm int}$ using $T_{\rm int}$. For background on
+the current transformation see \cite[Prop.~2.2]{CLT}.
+Use the additive space $\Theta$ of real $W^{1,\infty}_{\rm loc}$
+functions with globally bounded gradient. Write $w_\theta$ for the
+tail after multiplication by $\exp(i\sum_i\theta(x_i))$ in each
+sector, and define
+\[
+ w_{\rm opt}=\inf_{\theta\in\Theta}w_\theta,\qquad
+ \mathcal J=\frac1{I\sqrt K}\inf_{\theta\in\Theta}
+                        \int \rho |v+\nabla\theta| .
+\]
+
+\begin{corollary}\label{cor:phase}
+For any nonvacuum state as in Theorem~\ref{thm:global},
+\begin{align*}
+ w_{\rm int}&\le w_{\rm opt}\le\min\{w,w_{\rm int}+\mathcal J\},\\
+ E_{\rm ind}&\ge-I\mathcal F_q(u,w_{\rm opt})
+ \ge-I\mathcal F_q(u,\min\{w,w_{\rm int}+\mathcal J\}).
+\end{align*}
+The rate \eqref{eq:rate} holds with $w_{\rm opt}$ in place of $w$
+in its indicated range. Furthermore, whenever
+\[
+ t'=\max\{(u/k)^{1/3},\sqrt{w_{\rm int}+\mathcal J}\}\le10^{-3},
+\]
+we have
+\[
+ \int|\sqrt{R_{\rm int}}-1|\,d\mu\le151(t')^2+\mathcal J .
+\]
+\end{corollary}
+\begin{proof}
+The phase preserves the position law, including the density.
+Differentiation, or summation of the orbital identities in a spectral
+mixture, gives
+\[
+ \jd_\theta=\jd+\rho\nabla\theta,\qquad
+ T_\theta=T+2\jd\cdot\nabla\theta+\rho|\nabla\theta|^2
+          =T_{\rm int}+\rho|v+\nabla\theta|^2 .
+\]
+Every trial has finite mean kinetic energy. The square root inequality
+gives $0\le\sqrt{\rho T_\theta/K}-\sqrt{\rho T_{\rm int}/K}
+\le\rho|v+\nabla\theta|/\sqrt K$. Take positive parts after subtracting
+$\rho^{4/3}$ and then infima, including the zero trial. The energy
+statements follow by continuity, with the endpoint of the rate
+handled as above. For the final assertion take phases approaching
+the infimum in $\mathcal J$. Their tails have limsup at most
+$(t')^2$. By \eqref{eq:fixed} at $t'$ their integrated deficits
+have limsup at most $150(t')^2$. Add the positive tail and use
+$\int(\sqrt{R_\theta}-\sqrt{R_{\rm int}})\,d\mu
+\le\int\rho|v+\nabla\theta|/(I\sqrt K)$.
+\end{proof}
+
+The quantities $T_{\rm int},w_{\rm opt},\mathcal J$ are invariant
+under $\Theta$ by translation of the trial space. The minimum
+involving $w$ can depend on the original phase. A uniform boost
+is removable. More generally $\mathcal J=0$ suffices to use
+$w_{\rm int}$ alone, without requiring attainment. No conclusion
+that all velocity fields are removable is needed. For zero current
+the three tails coincide, so the lower examples below test the
+phase-optimized estimate as well.

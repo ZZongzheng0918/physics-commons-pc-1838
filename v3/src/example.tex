@@ -1,0 +1,65 @@
+One may take the infimum over $a>0$ of the positive cost on the
+right before negating it. No attainment is required. Larger $a$
+averages over larger regions and reduces the diagonal penalty.
+The boundary cost also decreases in the mean, since
+\begin{equation}\label{eq:surface}
+ \int\frac{I_B}{|B|}\,dy=I,\qquad
+ \int\frac{S_B}{|B|}\,dy=\frac{6N}{d},\qquad
+ \int\frac6d\,d\mathcal P_a(d)=\frac4a .
+\end{equation}
+The first two identities follow by translation and the third by
+integration of the exponential density.
+
+\subsection{A strict gain with zero current}
+
+Consider two $q=2$ cubes from Section~\ref{sec:single} whose supports
+are separated by at least $H^2$. Put the filled reference state in
+the first and the paired state with $s_0=10^{-3}$ in the second.
+Take the normalized wedge of these two states in orthogonal spatial
+subspaces. Both have definite particle number and zero current.
+Their densities agree up to translation. Moreover the configuration
+law on the two supports is the product of the two laws. In fact,
+in the antisymmetrized product, only the assignment of particles
+to their own supports survives, up to permutations within each cube.
+Thus the cross pair energy equals the Hartree cross term.
+
+Write $w_0=w_\infty(s_0)$. The global excess tends to $w_0/2$.
+For $q=2$, $K<7.35$ and $\rho_*>0.1$, so by rationalizing
+\eqref{eq:wlimit}, $w_0>2\cdot10^{-7}$. In particular
+$t>3\cdot10^{-4}$ eventually. The global coefficient equals $L$
+for $C_D<L\le1.58$, since
+$250\cdot 3\cdot10^{-4}\cdot8^{3/2}>1.58$.
+
+Take $a=H$ and denote the positive cost in Theorem~\ref{thm:local}
+divided by $I$ by $\mathcal C_H$. Then
+\begin{equation}\label{eq:example}
+ \lim_{H\to\infty}\mathcal C_H=(C_D+L)/2<L .
+\end{equation}
+Indeed the probability of $d\ge H^2$ is exponentially small up to a
+polynomial in $H$. By \eqref{eq:surface} the corresponding normalized
+weight vanishes. For smaller diameters each ball meets at most one
+support. Each cube supplies asymptotically half the weight.
+Under the weight $I_B\,dy\,d\mathcal P_H(d)/(|B| I_{\rm cube})$
+of a single cube, the mean $u_B$ tends to zero by
+\eqref{eq:surface} and $u_{\rm cube}=O(H^{-1})$.
+For $w_i=0$ or $w_0$ in the respective cubes, the mean absolute
+deviation of $w_B$ from $w_i$ is bounded by
+\[
+ \frac{1}{I_{\rm cube}}\int_{\rm cube}
+ \left|(\sqrt{\rho T/K}-\rho^{4/3})_+-w_i\rho^{4/3}\right|
+ +\frac{2N_{\rm cube}}{\sqrt K H I_{\rm cube}}=o(1).
+\]
+The integral includes the collar. The bulk integrand tends uniformly
+to zero and the collar costs $O(H^2)$. Bounded continuity of
+$\mathcal F_q$ and $N/(2HI)\to0$ now give \eqref{eq:example}.
+
+This is a comparison of bounds. For the actual paired cube,
+\eqref{eq:lowergain} also gives a strictly positive limiting lower
+gap. Indeed, $C_D<0.84$, $\sqrt{1-s_0^2}>0.99$ and the estimates in
+Section~\ref{sec:single} yield
+\[
+ 2s_0(0.99)(0.1)(0.014)-2s_0^2(0.84)>10^{-6}.
+\]
+Additivity and \eqref{eq:slater} therefore give
+$\liminf(-E_{\rm ind}/I-C_D)>5\cdot10^{-7}$ for the two cubes
+together.

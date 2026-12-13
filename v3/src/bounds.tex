@@ -1,0 +1,30 @@
+\appendix
+\section{Checking the scalar margins}
+The following reductions allow verification uniformly in $t$.
+Use $\Lambda\ge8$, $t\sqrt\Lambda\le10^{-3}\sqrt{8.3}$, and
+$e^x\le(1-x)^{-1}$ for $0\le x<1$. Indeed $\log(4000)<8.3$
+and $t\Lambda^\alpha$ increases on our interval for
+$0\le\alpha\le3/2$. The joint defect in \eqref{eq:Z}, divided by
+$t^2$, costs at most
+\[
+ \tfrac25(0.2)8^2+\frac{76(1.43)}{1-0.004}<120 .
+\]
+For the short- and long-window coefficients, use $J\le1.01$
+and $X=72t\sqrt\Lambda$. After division by the respective factors
+$t\sqrt\Lambda$ or $t\Lambda$ in Section~\ref{sec:coulomb} the
+four checks are
+\begin{align*}
+ 76/\sqrt8+8\sqrt{1.01}\,(72)+2(72)^2(10^{-3})\sqrt{8.3}
+ &<650,\\
+ 4\sqrt{1.01}\,(72)&<300,\\
+ 21+98/(8\sqrt8)+2\sqrt{1.01}\,(72)/\sqrt8&<82,\\
+ 2\sqrt{1.01\cdot0.3}\,(72)&<80.
+\end{align*}
+For $c=(2\pi)^{3/2}$ the three integrated coefficients multiplying
+$\sqrt\Lambda$, $\Lambda$ and $\Lambda^{3/2}/\sqrt{k}$ are
+less than $1206$, $262$ and $254$, respectively, using
+$3.14159<\pi<3.14160$. Finally
+$1220/8+270/\sqrt8+2/(8\sqrt8)<250$.
+The accompanying script \texttt{verification/constants.py} uses
+rational arithmetic and upper enclosures for square roots. Numerical
+tests of the operator identities are separate from these bounds.

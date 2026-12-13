@@ -1,0 +1,4 @@
+24 correlated sector superpositions x 3 Fourier windows x 6 frequencies PASS
+Transfer support, filter multiplier, signed square, masked adjoint (opposite frequency), integrated HS cost
+Maximum identity residual 2.220e-16
+300 common-phase transformations PASS

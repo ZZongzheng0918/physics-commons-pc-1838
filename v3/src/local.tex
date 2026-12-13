@@ -1,0 +1,109 @@
+\section{A spatially local form}\label{sec:local}
+
+A large kinetic excess in one region can saturate the global estimate.
+The next result allows a separate decision in each ball. Write
+$\mathcal F_q(u,w)$ for the coefficient in Theorem~\ref{thm:global}.
+For a physical ball $B=B_{d/2}(y)$ of diameter $d$ set
+\[
+ I_B=\int_B\rho^{4/3},\quad S_B=\int_{\partial B}\rho\,dS,
+\]
+\[
+ u_B=\frac{\int_B|\nabla\rho|+S_B}{I_B},\quad
+ w_B=\frac{\int_B(\sqrt{\rho T/K}-\rho^{4/3})_++S_B/(2\sqrt K)}{I_B}.
+\]
+Terms with $I_B=0$ have zero weight. The surface integral is used
+for almost every radius.
+
+\begin{theorem}[Local interpolation]\label{thm:local}
+For every length $a>0$, introduce the probability law
+\[
+ d\mathcal P_a(d)=\tfrac13 e^{-d/a}
+ \left(\frac{d^2}{a^3}+\frac d{a^2}\right)\,dd,\qquad d>0.
+\]
+Then, with $N=\int\rho$ for a mixed state,
+\[
+ E_{\rm ind}\ge
+ -\int_0^\infty d\mathcal P_a(d)\int_{\R^3}
+       \frac{I_B\mathcal F_q(u_B,w_B)}{|B|}\,dy-\frac{N}{2a}.
+\]
+\end{theorem}
+\begin{proof}
+Assume finite pair energy, as otherwise the estimate is immediate.
+Retain particles with amplitude $\xi$ equal to one up to radius
+$d/2-\eta$, falling linearly to zero at radius $d/2$ and vanishing
+outside. The first-copy state from the isometry used in
+Section~\ref{sec:windows} has field $\xi U$ and density
+$\rho_\xi=\xi^2\rho$. Its kinetic density is $T_\xi=|\nabla(\xi U)|^2$.
+For unbounded particle count this follows sector by sector.
+The first one-body matrix is $\xi\gamma\xi$, and the pair measure
+is multiplied by $\xi^2$ on both legs. Sum these positive expressions
+over sectors. The mean number is at most $N$, and the first copy
+has finite kinetic energy for every fixed collar by the Lipschitz
+bound on $\xi$. No derivative of the discarded amplitude is used.
+The triangle inequality gives
+\begin{align*}
+ \int|\nabla\rho_\xi|&\le\int_B|\nabla\rho|+2\int\xi|\nabla\xi|\rho,\\
+ \int(\sqrt{\rho_\xi T_\xi/K}-\rho_\xi^{4/3})_+
+ &\le\int_B(\sqrt{\rho T/K}-\rho^{4/3})_+
+ +\int(\xi^2-\xi^{8/3})\rho^{4/3}
+ +K^{-1/2}\int\xi|\nabla\xi|\rho.
+\end{align*}
+The squared gradient cost of a sharp cutoff can diverge. Here
+only the first power of the cutoff gradient enters. For fixed $y$
+and almost every $r=d/2$, Lebesgue differentiation of
+$g(s)=\int_{\partial B_s(y)}\rho$ gives
+\[
+ \int\xi|\nabla\xi|\rho
+ =\int_0^1 v\,g(r-\eta v)\,dv\ \longrightarrow\ S_B/2.
+\]
+Fubini gives the claim for almost every $(y,d)$. Dominated
+convergence gives $I_\xi\to I_B$ and the collar term containing
+$\xi^2-\xi^{8/3}$ vanishes. Both Coulomb terms converge separately by
+domination. Applying Theorem~\ref{thm:global} before passing to the
+limit and using continuity and monotonicity of its coefficient gives
+$E_B\ge-I_B\mathcal F_q(u_B,w_B)$, where $E_B$ restricts both
+endpoints of each interaction to $B$.
+
+The law has mass $(2!+1!)/3=1$ after scaling $d$ by $a$.
+The center average of the product of two indicators, divided by
+volume, is $\omega_d(r)=\1_{\{r\le d\}}(1-3r/(2d)+r^3/(2d^3))$
+at separation $r$. The ball decomposition of radial kernels
+\cite{HS} here takes the form
+$\int\omega_d(r)d\mathcal P_a(d)=e^{-r/a}$.
+Indeed $\omega_d$ and its first derivative vanish at $r=d$, and
+for $r>0$ the integrated second derivative is
+\[
+ \int_r^\infty\frac{3r}{d^3}\,d\mathcal P_a(d)
+ =-\frac{r}{a^2}\int_r^\infty \frac{d}{dd}
+ \left(\frac{e^{-d/a}}d\right)\,dd=\frac{e^{-r/a}}{a^2}.
+\]
+Both sides vanish at infinity. Thus the averaged $E_B$ is exactly
+the indirect energy for the Yukawa kernel. The residual
+$(1-e^{-r/a})/r$ has value $1/a$ at zero and nonnegative integrable convolution multiplier $4\pi(|p|^{-2}-(|p|^2+a^{-2})^{-1})$.
+Fourier inversion thus gives a nonnegative quadratic form
+even for finite point measures. With $\mathcal N$ the empirical
+measure and $K_a$ the residual kernel,
+\[
+ E_{\rm ind}^{K_a}
+ =\tfrac12\EE\iint K_a(x-y)\,d(\mathcal N-\rho\,dx)(x)
+                      \,d(\mathcal N-\rho\,dx)(y)
+   -\frac{N}{2a}\ge-\frac{N}{2a}.
+\]
+Here the removed diagonal uses the mean number $N$.
+The empirical measure in this display is finite almost surely.
+The pair term is integrable by $0\le K_a(r)\le1/r$ off the diagonal,
+the self term by $N<\infty$, and the mean terms by finite Hartree
+energy and Tonelli. No second moment of particle count is required.
+\end{proof}
+
+\paragraph{Optimizing inside each ball.}
+One may replace $w_B$ by $\inf_{\theta\in\Theta}w_B(T_\theta)$,
+with the same surface term. Indeed $E_B$ is phase independent.
+There is a common countable family of gradients dense in the trial
+gradients in $L^1(\rho\,dx)$, by separability. The numerator of
+$w_B$ changes by at most $\int_B\rho|\nabla\theta-\nabla\theta'|/\sqrt K$
+by the triangle inequality for the kinetic amplitude. Hence the
+countable infimum agrees with the full one, is measurable and uses
+only a countable union of exceptional null sets in $(y,d)$.
+
+\input{example}

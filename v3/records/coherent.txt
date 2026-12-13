@@ -1,0 +1,5 @@
+Cyclic CAR test M=1..5 with spectator: direct-exchange, signs, norm, current, kinetic and zero cross terms PASS
+Maximum direct-exchange residual 0.000e+00
+Cube corners, 9 spin counts, 8 layers, both signs PASS
+Unit packet D(7)-D(50) 0.000300960952054 > c0 0.000179311161028 (illustrative quadrature)
+Polarized rational bound > 1/1500 and seven paired-spin scaling checks PASS

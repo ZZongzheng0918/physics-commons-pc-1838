@@ -1,0 +1,130 @@
+\section{Resolving the long-window covariance in frequency}\label{sec:frequency}
+
+The term $\sqrt W X V$ in \eqref{eq:long} would cost one logarithm
+on integration. We can avoid it by keeping a \emph{signed} variance
+defect until after averaging over centers. Two features are important.
+The transfer in the covariance uses $C=\mathrm{Id}$, so it has a
+prescribed frequency support in the center variable. The plateau
+indicator can be placed entirely on the other factor.
+
+In this section $\lesssim$ has absolute constants and $\lesssim_q$
+allows dependence on $q$. Write $\|\cdot\|_2$ for the vector norm
+in $L^2(d\nu\,dz)$ over \emph{all} centers, or its Plancherel equivalent
+in $L^2(d\nu\,dh)$. Put $M_\ell(z)=\1_{G_\ell}(z)$, and
+$\Pi_\ell^\perp=1-|\Omega_\ell\rangle\langle\Omega_\ell|$. Define
+\[
+ Y_r=\Pi_\ell^\perp S\Omega_\ell,\qquad
+ Z_r=\Pi_\ell^\perp S^*\Omega_\ell,\qquad
+ B_r=\Pi_\ell^\perp N_f\Omega_\ell .
+\]
+Here $Z_r$ is a vector, distinct from the scalar defect $Z$.
+From the same commutator as in \eqref{eq:comm} we have
+$\|Z_r\|^2-\|Y_r\|^2\le W$ pointwise, since centering cancels in
+the difference. Also
+$W-D\le\operatorname{Re}\langle Z_r-Y_r,B_r\rangle$.
+Completing the square against $\|B_r\|^2=\sigma^2$ gives
+\begin{equation}\label{eq:signed}
+ \av{W-\sigma^2}\le
+ 2\av D+2\|Y_r\|_2^2+
+ 2\left|\int\langle M_\ell Z_r,Y_r\rangle\,dz\,d\nu\right|.
+\end{equation}
+In particular the absolute value in the last term is outside both
+integrals. The quantities on the plateau are integrable for each $r$
+by the finite particle cutoff and $J<\infty$.
+
+\subsection{Frequency summability for the unmasked factor}
+
+Use the dyadic numbers $d_j$ and $m$ in Lemma~\ref{lem:transfer}.
+In $h$-space take shells $H\le |h|/k<2H$ for
+$H=2^{-1},\ldots,2^{-(m-1)}$, the ball $|h|/k<2d_m$ at $H=d_m$,
+and the exterior $|h|/k\ge1$. Denote restrictions by subscripts
+$H$ and $\mathrm{ext}$.
+
+\begin{lemma}\label{lem:shell}
+There is a vector field $Y$ with
+$\widehat Y_r(h)=V e^{-r^2|h|^2/2}\widehat Y(h)$ and
+\begin{equation}\label{eq:lone}
+ \|\widehat Y_{\rm ext}\|_2+\sum_H\|\widehat Y_H\|_2
+ \lesssim t\sqrt{\Lambda}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $E\le P$, $F\le Q$ consider
+$V^{-1}\Pi_\ell^\perp\dg(\chi E f F\chi)\Omega_\ell$.
+By \eqref{eq:particle}--\eqref{eq:hole} its squared norm over all
+centers is bounded by either available quantity in
+\begin{equation}\label{eq:both}
+ \alpha_E\int_F n,\qquad \alpha_F\int_E(C_A-n)
+ \quad\text{(second bound for finite-volume $F$)} .
+\end{equation}
+Indeed the reversed product is projected before taking norms, killing
+its scalar term, and the positive traces integrate over all centers.
+The cutoff $\chi$ remains in both factors.
+
+These normalized fields at radii $r>s$ are convolutions of those at
+$s$ with the probability Gaussian of variance $r^2-s^2$ per component.
+Hence their Fourier transforms equal $e^{-r^2|h|^2/2}\widehat Y_{E,F}$
+for a single field. To construct it, divide out the multiplier along
+a countable sequence of radii decreasing to zero and use monotone
+convergence of the squared norms. This gives \eqref{eq:both} for
+$Y_{E,F}$ itself. Its frequency support lies in $\overline{F-E}$.
+Indeed matrix elements before second quantization use
+$\overline{E\chi u}\,(F\chi v)$ convolved in the center with the
+Gaussian. The product has the indicated support by $L^2$
+approximation in the two bands. Test against a Schwartz function
+off that support and pass the resulting zero operator through
+second quantization at finite cutoff. The projection $\Pi_\ell^\perp$
+is independent of $z$. These arguments also justify linearity for
+subdivisions of either band. Take $Y=Y_{P,Q}$.
+
+For a rectangle $(E,F)=(E_j,Q_j)$ or $(P_j,F_j)$ put $d=d_j$.
+Call $Q_j$ in the first case and $P_j$ in the second the selected
+band. Define $a^2=d\int_{Q_j} n$ or $a^2=d\int_{P_j}(C_A-n)$,
+respectively. By \eqref{eq:both}, $\|Y_{E,F}\|_2\lesssim a$.
+Except at the final index, the distance of the selected band from
+the sphere is at least $kd/5$ by its radial endpoints. Thus a
+contributing $H$ satisfies $H\ge d/10$. For the final index this
+also holds by construction. For $j=0$ only a bounded number of
+shells remain, so the full norm suffices.
+
+For $j\ge1$ both bands lie in
+$1-d\le |p|^2/k^2\le1+d$. We claim, on every shell other than the ball,
+\begin{equation}\label{eq:belt}
+ \|(\widehat Y_{E,F})_H\|_2^2\lesssim (H+d/H)a^2 .
+\end{equation}
+Use normalized area $d\omega$ on the unit sphere. Restrict the
+selected band to directions within chordal distance $H$ of $\omega$.
+Averaging these restrictions and multiplying by $4/H^2$ gives the
+original band. On the shell one may at the same time restrict the
+opposite band to directions within $5H$ of $\omega$. Indeed two
+momenta of lengths at least $k/\sqrt2$ differing by at most $2kH$
+have unit directions at distance at most $2\sqrt2 H$, by the
+cosine law. The omitted pairs have no support there.
+Denote the restricted field in Fourier space by $U_\omega$.
+By \eqref{eq:both} the opposite band costs at most $C d H^2$
+in normalized volume. The selected mass integrates to $H^2/4$
+times its original value, and therefore
+\[
+ \int\|U_\omega\|_2^2\,d\omega\lesssim H^4 a^2 .
+\]
+For fixed $h$ in the shell, if $p$ is the selected momentum then
+$p\pm h$ lies in the other band, up to closure. Consequently
+$|2p\cdot h|\le 2k^2d+|h|^2$. The possible $\omega$ belong to
+$|\omega\cdot h/|h||\le C(d/H+H)$, a belt of normalized area
+at most $C(d/H+H)$. Applying Cauchy--Schwarz in $\omega$ at fixed
+$h$ to $(4/H^2)\int U_\omega\,d\omega$ proves \eqref{eq:belt}.
+One can perform the cap average first at positive radius, by
+Fubini on one-body matrix elements. The uniform integrated
+bound above permits passage to the $L^2$ limit. All restrictions
+are measurable by approximation with simple functions.
+
+The ball and the exterior each cost at most $C a$.
+The sum of $\sqrt H+\sqrt{d/H}$ over dyadic $d/10\le H\le1$ is
+bounded absolutely. Thus the left side of \eqref{eq:lone} costs
+at most $C a$ per rectangle. The partition in Lemma~\ref{lem:transfer}
+has at most $2(m+1)$ rectangles and $\sum a^2\le572t^2$.
+The triangle inequality followed by Cauchy--Schwarz proves the lemma.
+No orthogonality of the many-body outputs for different rectangles
+is assumed.
+\end{proof}

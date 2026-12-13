@@ -1,0 +1,88 @@
+\section{Explicit single-scale examples}\label{sec:single}
+
+The multiscale argument leaves the prefactor implicit. One layer
+already gives useful explicit comparisons. Write $k_q,K_q,C_D(q)$
+when the spin multiplicity varies. Take the width-three packets of
+Lemma~\ref{lem:packet} with even $n$ and put
+$\rho_*=(3/(2\pi))^3$. In each block with low pair $a,b$ and high
+pair $c,d$ use the normalized two-form
+\[
+ \sqrt{1-s^2}\,a\wedge b-s\,c\wedge d,\qquad 0<s<1/2.
+\]
+Wedge over all packets and the filled spectators. As in
+Section~\ref{sec:sharp}, the density is unchanged, the current
+vanishes for opposite shifts, and distinct blocks have no joint
+off-diagonal interaction. Each reference exchange integral survives
+with probability at least $(1-s^2)^2$, since both modes either belong
+to the same block, to independent blocks, or include a spectator.
+
+\paragraph{Two spins.}
+Use $\varphi_j\uparrow,\varphi_j\downarrow$ as low pair, and multiply
+these by $e^{\pm5ix_1}$ respectively for the high pair. The original
+cube lies inside the sphere since $3\sqrt3/2<k_2$, and the shifted
+cubes outside since $5-3/2>k_2$. Kinetic density increases by
+$50s^2\rho_*\eta_H^2$. Thus
+\begin{equation}\label{eq:wlimit}
+ w\longrightarrow w_\infty(s)=
+ \sqrt{1+50s^2\rho_*/K_2}-1 .
+\end{equation}
+The spin labels kill the exchange contraction between low and
+high pairs. The direct term has packet mean tending to
+$D_3(5e_1)$. In \eqref{eq:packetlimit} the Fourier mass is
+$1/\pi^3$ and the normalized second moment in each coordinate is
+$9/10$, since
+$\int_0^1 x^2(1-x)^2dx/\int_0^1(1-x)^2dx=1/10$.
+By symmetry and Jensen for the reciprocal,
+\[
+ D_3(5e_1)\ge D_*=\frac{4\pi}{\pi^3(25+27/10)}
+                =\frac{40}{277\pi^2}.
+\]
+Hence
+\begin{equation}\label{eq:lowergain}
+ \liminf_{n\to\infty}(-E_{\rm ind}/I-C_D)
+ \ge2s\sqrt{1-s^2}\rho_* D_*-(2s^2-s^4)C_D .
+\end{equation}
+Dividing by $\sqrt{w_\infty(s)}$ and sending $s$ to zero gives the
+lower coefficient $2D_*\sqrt{\rho_* K_2}/5>1/250$.
+Indeed $\rho_*>1/10$, $D_*>14/1000$ and $K_2>27/5$.
+
+\paragraph{More spin labels.}
+For $q\ge2$ put $\lambda=(2/q)^{1/3}$, $p=\lfloor q/2\rfloor$ and
+$f=2p/q$. Dilate the spatial one-spin basis of the two-spin sea by
+$\lambda$, including the embedding, and fill it with all $q$ labels.
+This gives bulk density tending to $q\lambda^3/2=1$ and kinetic
+density tending to $K_q=\lambda^2 K_2$. The filled exchange limit
+in \eqref{eq:slater} scales by $q\lambda^4/2=\lambda$ per volume.
+Use $p$ disjoint spin pairs, leaving one spectator sea for odd $q$.
+There are $p\lambda^3\rho_*=f\rho_*$ blocks per volume and the
+boost size is $5\lambda$. Each Coulomb matrix element scales by
+$\lambda$ by change of variables. Thus $w$ tends to
+$\sqrt{1+50 f\rho_*s^2/K_2}-1$, and the right side of
+\eqref{eq:lowergain} uses $f\lambda\rho_*D_*$ and $C_D(q)$ in
+place of $\rho_*D_*$ and $C_D(2)$. This gives a strict limiting
+coefficient above $\lambda\sqrt f/250$.
+
+\paragraph{One spin.}
+Use the same width-three packet with low shifts $\pm3e_1/2$ and
+high shifts $\pm11e_1/2$. The two low cubes meet only along their
+excluded or included faces and are disjoint by convention.
+Their radii are at most $\sqrt{27/2}<k_1$. The high cubes start
+at radius $4>k_1$. The kinetic increment is
+$56s^2\rho_*\eta_H^2$. The mean transition matrix element tends to
+$D_3(4e_1)-D_3(7e_1)$. The numerator of the reciprocal difference
+on the common Fourier support is $33+6p_1$. On $p_1\le0$ the two
+squared distances are bounded above by $34,67$, and on $p_1\ge0$
+by $67,118$. Each half has equal mass, so the difference is at least
+\[
+ D_{\rm pol}=\frac2{\pi^2}
+ \left(\frac{15}{34\cdot67}+\frac{33}{67\cdot118}\right)
+ >\frac{21}{10000}.
+\]
+Use \eqref{eq:lowergain} with this value and $C_D(1)$, and replace
+$50,K_2$ by $56,K_1$ in \eqref{eq:wlimit}. The resulting lower
+coefficient $2D_{\rm pol}\sqrt{\rho_*K_1/28}$ exceeds $1/1500$
+since $k_1>3.8$ and $\rho_*>1/10$.
+
+In all cases the strict margins allow $s\downarrow0$ followed at
+each step by sufficiently large $n$ to keep the stated coefficient
+times $\sqrt w$, with $w$ comparable to $s^2$ and $u\le e^{-1/s}$.

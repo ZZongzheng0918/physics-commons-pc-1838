@@ -1,0 +1,96 @@
+\subsection{The packet limit including exchange}
+
+For a fixed rational width $d>0$ choose $n$ with $l=nd$ an even
+integer. In the half-open cube $[-d/2,d/2)^3$ use the discrete
+Fourier basis
+\[
+ v_j(x)=\frac{1}{(Hl)^{3/2}}
+ \sum_{m\in\{-l/2,\ldots,l/2-1\}^3}e^{i m\cdot(x-y_j)/n},
+ \qquad y_j=(H/l)j,\quad j\in\{0,\ldots,l-1\}^3 .
+\]
+Set $\varphi_j=\eta_H v_j$ and $h_j=|\varphi_j|^2$. Indices $d,n$
+are suppressed. Orthogonality of the finite Fourier matrix and the
+embedding give
+\[
+ \int h_j=1,\qquad \sum_j h_j=(d/(2\pi))^3\eta_H^2,\qquad
+ \|h_j\|_\infty\le(d/(2\pi))^3 .
+\]
+Translation of the frequency cube by a lattice vector $p$ gives
+the basis $e^{ip\cdot x}\varphi_j$ after embedding. Disjoint cubes
+give orthogonal spaces even though the embedded Fourier transforms
+can overlap.
+
+For $\xi\in\R^3$ define
+\[
+ D_j(\xi)=\iint\frac{h_j(x)h_j(y)e^{i\xi\cdot(x-y)}}{|x-y|}\,dx\,dy .
+\]
+These real nonnegative numbers are at most $2d$, by splitting at
+distance $d^{-1}$ and using the mass and supremum bounds.
+\begin{lemma}\label{lem:packet}
+For each fixed $d,\xi$, as $n\to\infty$ along the indicated lattice,
+\begin{equation}\label{eq:packetlimit}
+ l^{-3}\sum_j D_j(\xi)\longrightarrow
+ D_d(\xi)=\frac{4\pi}{(2\pi)^3}
+ \int_{[-d,d]^3}\frac{\prod_{\alpha=1}^3(1-|p_\alpha|/d)^2}
+ {|p+\xi|^2}\,dp .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Discard centers within $\sqrt H+2$ of a face of the period cube.
+Their fraction is $O_d(H^{-1/2})$. For the remaining centers,
+$\varphi_j(y_j+x)$ converges uniformly on each compact set, uniformly
+in $j$, to the unitary inverse Fourier transform of
+$d^{-3/2}\1_{[-d/2,d/2]^3}$. Indeed the cutoff is eventually one
+there and the sum is a Riemann sum independent of $j$.
+The limiting density $h$ has mass one by Plancherel. First taking
+a ball containing all but an arbitrarily small amount of this mass,
+then using convergence on that ball and equality of total masses,
+gives uniform $L^1$ convergence of the translated densities.
+The Coulomb potentials of all these densities and the limit are
+uniformly bounded by the same splitting argument. Subtracting the
+two factors in turn thus gives convergence of the modulated forms,
+since the phase has modulus one. The discarded centers contribute
+$o(1)$ to the mean. The overlap of two cubes gives
+$\widehat h(p)=(2\pi)^{-3/2}\prod_\alpha(1-|p_\alpha|/d)_+$.
+The Coulomb multiplier gives \eqref{eq:packetlimit}, for example by
+first using $e^{-\epsilon|x|}/|x|$ and passing to the limit by
+domination in space and monotone convergence in momentum.
+\end{proof}
+
+\subsection{Disjoint radial layers}
+
+Choose a dyadic $d_1\le\min(k/100,1/8)$ and use
+$d_i=d_1\,8^{1-i}$ for $1\le i\le m$. For now $m$ is fixed.
+Use common $n$ with $nd_m$ even integral. At width $d=d_i$, take
+$y\in d\Z^2\cap[-k/8,k/8]^2$ and define
+\[
+ x_y=\sqrt{k^2-|y|^2},\qquad
+ p=\big(d\lfloor x_y/d\rfloor-3d,\,y\big),\qquad b=7d e_1 .
+\]
+Let $\mathcal P_d$ be these $p$ and $M_d=\#\mathcal P_d\asymp_q d^{-2}$.
+Use the cubes of side $d$ centered at $\pm p$ as low modes and
+those at $\pm(p+b)$ as high modes, always with the same half-open
+convention. All the centers are on the momentum lattice.
+
+Indeed the first coordinates on the positive side are displaced
+from $x_y$ inwards and outwards by between $3d$ and $4d$.
+The derivative of the radius along this segment is at least $9/10$
+since $|y|\le\sqrt2 k/8$ and $4d\le k/25$.
+Moving inside a cube costs at most $\sqrt3 d/2$ in radius.
+Thus the low cubes are inside the sphere and the high cubes outside,
+all with radial distance between $d$ and $5d$ from it. Different
+layers are disjoint. Within a layer the transverse grid separates
+cubes on each side, and the two signs have opposite first coordinates
+bounded away from zero. Use only the first spin label and leave every
+other filled mode as a spectator.
+
+For any $p,r\in\mathcal P_d$ the mean of the direct minus exchange element
+obeys
+\begin{equation}\label{eq:directexchange}
+ D_d(b)-D_d(p+r+b)\ge c_0 d,\qquad
+ c_0=\frac{4\pi}{27\pi^3}\left(\frac1{81}-\frac1{2500}\right)>0 .
+\end{equation}
+Indeed the unweighted Fourier mass $\int|\widehat h|^2$ is
+$d^3/(27\pi^3)$. On its support $|b+\cdot|\le9d$ and
+$|p+r+b+\cdot|\ge k/2\ge50d$ since both first coordinates exceed $0.9k$.
+The support argument is used only after the packet limit.

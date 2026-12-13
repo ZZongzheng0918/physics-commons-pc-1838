@@ -1,0 +1,119 @@
+\subsection{A coherent block and its energy}
+
+For one layer and one packet center $j$ suppress $d,j$ and write
+$M=M_d$. In fixed order let $A$ be the normalized determinant
+of the $2M$ low orbitals
+\[
+ a_p^\pm=e^{\pm ip\cdot x}\varphi_j,\qquad p\in\mathcal P_d .
+\]
+Define $A_{pr}$ by replacing $a_p^+$ and $a_r^-$ in their own slots
+by $c_p^+$ and $c_r^-$, respectively, where
+$c_p^\pm=e^{\pm i(p+b)\cdot x}\varphi_j$.
+For $0<s_d<1/2$ use the block
+\begin{equation}\label{eq:coherent}
+ \sqrt{1-s_d^2}\, A-\frac{s_d}{M}\sum_{p,r\in\mathcal P_d}A_{pr}.
+\end{equation}
+Wedge all these blocks with the spectator determinant in fixed order.
+The one-particle spaces of different blocks are mutually orthogonal
+by the cube construction and Fourier basis. Each block is normalized
+because the $M^2$ excited determinants and $A$ are orthonormal.
+The resulting pure state has the reference particle number.
+
+Two distinct configurations differ by at least two occupied orbitals.
+Indeed changing just the positive label of an excitation both restores
+one low mode and promotes another. Thus one-body expectations are
+diagonal. Every configuration has the same density as the reference
+and zero total current pointwise, since the two shifts are opposite
+and multiply the same packet. The cost in kinetic density in
+$A_{pr}$ relative to $A$ is
+$[2 b\cdot(p+r)+2|b|^2] h_j$.
+The terms linear in the derivative of the possibly complex packet
+cancel. Summing over centers by unitarity gives the increment
+$\eta_H^2\sum_d L_d s_d^2$, where
+\[
+ L_d=(d/(2\pi))^3 M^{-2}\sum_{p,r}
+       [2 b\cdot(p+r)+2|b|^2]\asymp_q d^4 .
+\]
+The boundary strip still costs $o(H^3)$ at fixed $m$. Consequently
+\begin{equation}\label{eq:multiw}
+ u=O_q(H^{-1}),\qquad
+ w\longrightarrow w_m^\circ=
+ \sqrt{1+K^{-1}\sum_d L_d s_d^2}-1 .
+\end{equation}
+
+We detail the two-body terms. Between determinants differing in
+two slots only the interaction of those slots survives, by
+orthogonality of the other orbitals. Expanding the two normalized
+wedges gives the direct integral minus the exchange integral. The
+factor $1/2$ from normalization cancels against the two assignments
+of the slots to the two coordinates. Bringing the changed slots to
+the front in the same order in both determinants has equal signs.
+In particular, for $A$ against $A_{pr}$ the matrix element is
+\[
+ D_j(b)-D_j(p+r+b).
+\]
+By Lemma~\ref{lem:packet} and \eqref{eq:directexchange} the mean over
+$j$ tends to a value at least $c_0d$ for every $p,r$. This is where the choice of opposite
+caps is used even for a single spin label.
+
+Changing two blocks changes at least four occupied orbitals and
+contributes zero. For one changed block the other blocks sum with
+their squared amplitudes to one. The negative cross term between
+$A$ and the excited sum in \eqref{eq:coherent}, divided by $H^3$,
+therefore has limiting magnitude at least
+\[
+ 2s_d\sqrt{1-s_d^2}\,(d/(2\pi))^3 M c_0 d
+ \ \gtrsim_q\ s_d d^2
+\]
+per layer. All limits here are for fixed finitely many cubes.
+
+Two distinct excited labels $(p,r),(p',r')$ in the same block
+can interact only if one index agrees. There are at most $2M^3$
+such ordered pairs. Each direct or exchange integral is bounded
+in modulus by $D_j(0)\le2d$ because all four orbitals have the
+same modulus. Thus their total absolute cost per block is at most
+$8M d s_d^2$, hence $O_q(d^2 s_d^2)$ per volume in the layer.
+
+Finally put $s_{\max}=\max_d s_d$. In the diagonal average a low
+orbital is removed with probability $s_d^2/M_d$. Each pair of
+reference orbitals survives with probability at least
+$1-2s_{\max}^2$. The Hartree term is unchanged configuration by
+configuration, and every orbital exchange integral is nonnegative
+by Coulomb positivity. Keeping the surviving terms gives diagonal
+indirect energy at most $-(1-2s_{\max}^2)X_n$. Using
+\eqref{eq:slater} and $I/H^3\to1$ proves, with constants independent
+of $m$,
+\begin{equation}\label{eq:multigain}
+ \liminf_{n\to\infty}(-E_{\rm ind}/I-C_D)
+ \ge c_q\sum_d d^2s_d-C_q\sum_d d^2s_d^2-2C_D s_{\max}^2 .
+\end{equation}
+
+\subsection{Balancing the layers}
+
+Set $\epsilon_m=d_m^5$ and $s_d=\epsilon_m/d^2$.
+Then $s_{\max}=d_m^3$, $\sum_d d^2 s_d=m\epsilon_m$,
+$\sum_d d^2 s_d^2\le s_{\max}m\epsilon_m$ and
+$s_{\max}^2=d_m\epsilon_m$. Equations \eqref{eq:multiw}
+and \eqref{eq:multigain} give
+\[
+ w_m^\circ\asymp_q m\epsilon_m^2,\qquad
+ \log(4/\sqrt{w_m^\circ})\asymp_q m,\qquad
+ \liminf_{n\to\infty}(-E_{\rm ind}/I-C_D)\gtrsim_q m\epsilon_m
+\]
+for all large $m$. For each such $m$ take $n$ sufficiently large
+on the common lattice to keep half the gain, to have
+$w_m^\circ/2\le w\le 2w_m^\circ$ and $u\le e^{-1/\epsilon_m}$.
+We may increase $n$ further to meet any prescribed positive upper
+bound on $u$. These choices give Theorem~\ref{thm:power} after
+passing to a decreasing subsequence of $w$ if necessary. There is
+no need for a rate in the packet limit uniform in the number of
+layers.
+
+For the assertion about every small budget $x$, choose the least
+large $m$ with $C\sqrt m\,\epsilon_m\le x$, with $C=C(q)$ large
+enough to ensure $\sqrt w\le x$. Consecutive values of
+$\sqrt m\,\epsilon_m$ have ratio bounded below by $8^{-5}$.
+Thus $\sqrt w\asymp_q x$, and we can also impose
+$u\le k x^3$ by the choice of $n$. This proves the lower bound for
+the whole modulus, including arbitrarily small positive density
+budgets.

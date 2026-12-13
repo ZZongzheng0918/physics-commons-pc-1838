@@ -1,0 +1,53 @@
+\subsection{State space, conventions and the density-only branch}
+
+Allow a positive trace-one operator on
+$\bigoplus_{n=0}^{\NN}\bigwedge^n\HH$ with finite mean kinetic
+energy. All observables used below preserve particle number, so we
+can discard off-diagonal sector blocks. Expectations may be taken
+on a purification. We write $N$ for the mean number and $\gamma$ for
+the one-particle density matrix. The exclusion principle gives
+$0\le\gamma\le1$ and $\Tr\gamma=N$. The Hartree term is always formed
+from the mean density. Inner products are linear in the second
+slot. The Fourier transform has factor $(2\pi)^{-3/2}$ and phase
+$e^{-ip\cdot x}$, so the Coulomb convolution multiplier is
+$4\pi/|p|^2$. In particular $q|B_k|/(2\pi)^3=1$.
+
+For a pure $n$-body state take $U(x)$ to be the vector with components
+$\sqrt n\,\Psi(x,\sigma;\cdot)$ in the spin and remaining-particle
+variables. For a spectral mixture take a direct sum with square roots
+of the weights. Then $U\in H^1$ as a Hilbert-valued field,
+$\rho=|U|^2$ and $T=|\nabla U|^2$. The Sobolev chain rule and product
+rule give $|\nabla\sqrt\rho|\le\sqrt T$ and
+$|\nabla\rho|\le2\sqrt{\rho T}$ a.e. Thus
+$\rho\in W^{1,1}\cap L^1\cap L^3$, $I<\infty$ and
+$Iw\le\sqrt{N\int T/K}$. Hardy's inequality in a relative coordinate
+and the finite cutoff give finite pair energy. Splitting the Coulomb
+kernel at radius one and applying H\"older gives finite Hartree
+energy. Under $n$-particle dilation
+$\Psi_\lambda(X)=\lambda^{3n/2}\Psi(\lambda X)$,
+$\rho_\lambda(x)=\lambda^3\rho(\lambda x)$ and
+$T_\lambda(x)=\lambda^5T(\lambda x)$. Hence $E_{\rm ind}$ and $I$
+scale by $\lambda$, whereas $u,w$ are invariant.
+
+For a bounded one-particle operator $A$, second quantization
+$\dg(A)$ sums $A$ over particles. Its norm on these sectors is at most
+$\NN\|A\|$. Uniformly bounded strong convergence passes through this
+map by testing first on simple tensors and using density. These
+cutoff-dependent statements justify limits only. The final estimates
+are independent of $\NN$.
+
+\paragraph{Why the same $L$ applies to a random particle count.}
+This extension is also noted in \cite[Remark~2]{LLS}. We give a
+direct proof to specify exactly the hypothesis on $L$. Use the
+spin-summed position law. Conditional on $n$, add $\NN-n$
+independent points of density $h_b(x)=b^{-3}h(x/b)$, with $h$ a
+smooth compactly supported probability density, then symmetrize.
+The new law has exactly $\NN$ points and density
+$\rho_b=\rho+(\NN-N)h_b$. The potential of $h_b$ is uniformly
+$O(b^{-1})$, so all added pair and Hartree terms are
+$O(\NN^2/b)$. Since $\|h_b\|_{4/3}=b^{-3/4}\|h\|_{4/3}$,
+$\int\rho_b^{4/3}\to I$. Apply the classical fixed-count bound and
+send $b\to\infty$. This construction requires no orbital
+orthogonality. Averaging separate sector bounds would instead
+produce $\sum_n p_n\int\rho_n^{4/3}\ge I$, in the wrong direction
+after multiplication by $-L$.

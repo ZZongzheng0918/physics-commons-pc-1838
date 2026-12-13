@@ -1,0 +1,89 @@
+\subsection{The masked adjoint and the radius integral}
+
+The indicator $M_\ell$ has the averaged translation estimate
+\begin{equation}\label{eq:mask}
+ \int\|M_\ell(\cdot+y)-M_\ell\|_{L^2_z}^2\,d\nu
+ \le 2e^\delta(u/\delta)|y|\lesssim kt^2|y|.
+\end{equation}
+Indeed the square here equals the absolute difference.
+Approximate the plateau in the level coordinate $v$ by trapezoids
+of variation two supported on $[-1,1]$. Apply the $L^1$ translation
+inequality with the proof of \eqref{eq:tv}, then Fatou. The endpoints
+have zero measure after integration in the level. Average
+\eqref{eq:mask} over a centered Gaussian displacement of standard
+deviation $1/(kt)$ per coordinate. The Fourier weight on the left
+is $2(1-e^{-|\xi|^2/(2k^2t^2)})$, bounded below away from zero for
+$|\xi|\ge kt$. The remaining frequencies have $|\xi|/k\le t$.
+Since $\int\|M_\ell\|_{L^2_z}^2d\nu=J$, this proves
+\begin{equation}\label{eq:first}
+ \int d\nu\int \min(1,|\xi|/k)|\widehat M_\ell(\xi)|^2\,d\xi
+ \lesssim t .
+\end{equation}
+
+At fixed $h$, put $A_h(x)=(2\pi)^{-3/2}\int e^{-ih\cdot z}
+M_\ell(z)f_{r,z}(x)\,dz$. This is a bounded $L^2$ function at
+almost every level since $|G_\ell|<\infty$ there. Now
+$\widehat{M_\ell Z_r}(h)$ and $\widehat{M_\ell Y_r}(-h)$ come from
+the adjoint pair $\dg(\chi Q A_h P\chi)$ and
+$\dg(\chi P\overline{A_h} Q\chi)$ after centering. By the same
+commutator and exclusion estimate as in \eqref{eq:comm},
+\[
+ \|\widehat{M_\ell Z_r}(h)\|^2
+ \le\|\widehat{M_\ell Y_r}(-h)\|^2+\|Q A_h P\|_{\HS}^2 .
+\]
+The lost volume formula in \eqref{eq:W} applies also to complex
+multipliers. Since
+$\widehat A_h(\xi)=(2\pi)^{-3/2} V e^{-r^2|\xi|^2/2}
+\widehat M_\ell(\xi+h)$, subadditivity of $\min(1,|\cdot|/k)$
+and \eqref{eq:first} give
+\[
+ \int\|Q A_h P\|_{\HS}^2\,d\nu
+ \le \int d\nu\int \min(1,|\xi|/k)|\widehat A_h(\xi)|^2\,d\xi
+ \lesssim V^2(t+|h|/k).
+\]
+On each shell or the ball its integral in $h$ is $O(V^2 k^3 H^4)$
+because $H\ge t$. On the exterior use the full bound $JW$ for the
+integrated commutator cost, by Plancherel applied to
+$M_\ell(z) Q f_{r,z} P$.
+
+Write $b_H=\|\widehat Y_H\|_2$ and
+$b_{\rm ext}=\|\widehat Y_{\rm ext}\|_2$.
+Apply Plancherel and Cauchy--Schwarz band by band to the last
+integral in \eqref{eq:signed}. The terms involving
+$\widehat{M_\ell Y_r}(-h)$ sum to at most $\|Y_r\|_2^2$ by a second
+Cauchy--Schwarz. With $e_H(r)=\exp(-(krH)^2/2)$ on the shells and
+$e_{d_m}(r)=1$ on the ball, the resulting bound is
+\begin{align}
+ \av{W-\sigma^2}
+ &\le 2\av D+4\|Y_r\|_2^2+
+ C V^2 k^{3/2}\sum_H H^2 e_H(r)b_H \notag\\
+ &\hspace{18mm}+2\sqrt{JW}\,V e^{-(kr)^2/2} b_{\rm ext}.
+ \label{eq:freqvariance}
+\end{align}
+Only the unmasked factor supplies the exponential decay.
+
+\begin{lemma}\label{lem:integrated}
+Uniformly for the finite-cutoff states considered above,
+\[
+ \int_{1/4}^{1/t}\av{W-\sigma^2}\,\frac{dr}{r^5}
+ \lesssim_q t\sqrt\Lambda .
+\]
+\end{lemma}
+\begin{proof}
+Put $\tau=t\sqrt\Lambda$ and $R_0=\tau^{-1/2}\in(1,1/t)$.
+Beyond $R_0$ use $\av{W-\sigma^2}\le JW\lesssim_q r^2$,
+at total cost $O_q(R_0^{-2})$. Up to $R_0$, $\av D\lesssim\tau V$
+by \eqref{eq:X} and \eqref{eq:local}, and
+$\|Y_r\|_2\lesssim\tau V$ by Lemma~\ref{lem:shell}. Their contributions
+to \eqref{eq:freqvariance} after integration are bounded by
+$C(\tau+\tau^2 R_0^2)$. For each shell,
+\[
+ k^{3/2}H^2\int_{1/4}^{R_0}V^2 e_H(r)\frac{dr}{r^5}
+ \le c^2 k^{3/2}H^2\int_0^\infty r e^{-(krH)^2/2}\,dr
+ =c^2 k^{-1/2}.
+\]
+For the ball the same left side is $O_q(d_m^2 R_0^2)=O_q(1)$.
+The exterior integral after removing $b_{\rm ext}$ is finite
+uniformly in $t$ by the Gaussian and the lower limit $1/4$.
+Sum using \eqref{eq:lone}.
+\end{proof}
