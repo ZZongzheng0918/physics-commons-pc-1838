@@ -1,0 +1,3 @@
+36 complex cutoffs, 180 sector vectors, four full Fock identities per cutoff PASS
+two coherent pair blocks and localized Fourier packets PASS
+maximum absolute identity residual 5.662e-15

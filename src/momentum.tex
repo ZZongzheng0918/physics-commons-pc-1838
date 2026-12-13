@@ -1,0 +1,92 @@
+\section{A bounded dispersion with an exact Fermi interior}\label{sec:momentum}
+
+The aim is to convert \eqref{eq:grad} into a bound for the occupation
+defect \emph{weighted by the distance to the Fermi surface}. The full
+kinetic energy of the exceptional set can be arbitrarily large. We use
+a Fourier multiplier whose cost agrees with the kinetic energy inside
+the Fermi ball and whose differentiated kernel is integrable.
+
+\begin{lemma}\label{lem:disp}
+For $k>0$ there is a real radial $0\le g_k\le1$ such that $g_k=1$
+on $|p|\le2k$, $|p|^2g_k(p)\ge4k^2$ for $|p|\ge2k$, and
+\[
+ \|\nabla g_k(-i\nabla)F\|_\infty\le38k\|F\|_\infty
+\]
+for bounded, square-integrable Hilbert-valued fields.
+\end{lemma}
+
+\begin{proof}
+At unit scale let $h=\1_{B_2}*\psi$ in momentum space,
+$\psi(p)=15(1-|p|^2)_+/(8\pi)$. Then $\int\psi=1$, $h=1$ on
+$B_1$, $0\le h\le1$ and $h=0$ outside $B_3$. Put
+\[
+ g(p)=h(p)+\frac{1-h(p)}{|p|^2},\qquad g_k(p)=g(p/(2k)),
+\]
+using $g(0)=1$. For the estimates let $H$ be the convolution kernel
+of $h(-i\nabla)$. It is the product of the two unitary inverse Fourier
+transforms of $\1_{B_2}$ and $\psi$, and $\int H=1$. Cauchy--Schwarz
+and Plancherel give
+\begin{align*}
+ \|\nabla H\|_1
+ &\le |B_2|^{1/2}\|\psi\|_2
+       \left(2\sqrt{3/5}+1/\sqrt3\right)<7.3,\\
+ \int |x|\,|H(x)|\,dx&\le |B_2|^{1/2}\|\nabla\psi\|_2=\sqrt{120}<11 .
+\end{align*}
+Here $\|\psi\|_2^2=15/(14\pi)$, $\||p|\psi\|_2^2=\|\psi\|_2^2/3$
+and $\|\nabla\psi\|_2^2=45/(4\pi)$. By the radial flux formula, the
+gradient of the Newton potential $(-\Delta)^{-1}(\delta_0-H)$ has
+$L^1$ norm
+\[
+ \int_0^\infty\left|1-\int_{B_r}H(x)\,dx\right|dr
+ \le\int |x|\,|H(x)|\,dx .
+\]
+The two differentiated kernels therefore have combined norm below $19$.
+Dilation by $2k$ gives the asserted result.
+\end{proof}
+
+Write $n(p)=\int|\widehat W_\ell(p)|^2d\nu$ using the unitary
+Fourier transform, summing over spin and the marginal index.
+For each spin test $\gamma_\ell$ on the plane wave multiplied by
+$\chi$, which belongs to $L^2$. This gives
+\[
+ 0\le n(p)\le C_A=\frac{qA}{(2\pi)^3},\qquad
+ \int n=M,\qquad C_A|B_k|=A.
+\]
+Pair $\nabla W_\ell$ with $\nabla g_k(-i\nabla)W_\ell$.
+The squared $L^2$ norm of the latter, integrated in $d\nu$, is at most
+$E_g=\int |p|^2g_k(p)n(p)\,dp$ because $g_k^2\le g_k$. Young's
+inequality on the $D_\ell$ part and Lemma~\ref{lem:disp} on the
+$B_\ell$ part give
+\[
+ E_g\le \tfrac12(KM+E_g)+38k e^{\delta/2}\mathcal B.
+\]
+All these integrals are justified first on bounded level intervals
+(the fields are $H^1$ there with locally integrable squared norms)
+and then by monotone convergence on the left.
+
+Set $P=\1_{\{|p|\le k\}}$ in Fourier space, acting on every spin,
+and $Q=1-P$. A symbol in an integral denotes its scalar multiplier.
+The reference occupation $C_A P$ has kinetic moment $KA$. Thus
+\begin{align}
+ Z&=\int (|p|^2g_k(p)/k^2-1)(n(p)-C_A P(p))\,dp\notag\\
+ &\le \tfrac25(A-M)+76 e^{\delta/2}\mathcal B/k\le120t^2.\label{eq:Z}
+\end{align}
+The integrand is nonnegative. In particular, writing
+$\lambda(p)=\min(1,\big||p|^2/k^2-1\big|)$, we have
+\begin{equation}\label{eq:weighted}
+ \int \lambda(p)|n(p)-C_A P(p)|\,dp\le Z .
+\end{equation}
+
+Let $D_-=\int_{B_k}(C_A-n)$ and $D_+=\int_{B_k^c}n$.
+The capacity of the inner strip $\lambda\le s$ for $0\le s\le1$
+is bounded by $3As/2$. Integrating $(D_--3As/2)_+$ in $s$
+shows $D_-^2/(3A)\le Z$. Consequently
+\begin{equation}\label{eq:unweighted}
+ D_+\le D_-\le23t,\quad
+ D_-=\int\Tr P(\chi^2-\Gamma_\ell)P\,d\nu,\qquad
+ D_+=\int\Tr Q\Gamma_\ell Q\,d\nu .
+\end{equation}
+The first inequality uses $M\le A$. The same trace formulas hold
+on subregions of either momentum domain. The hole operator in
+\eqref{eq:unweighted} contains $\chi^2$ in place of the identity.
+This distinction will be used in the next section.

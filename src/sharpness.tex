@@ -1,0 +1,154 @@
+\section{A pure-state obstruction to better kinetic powers}\label{sec:sharp}
+
+We prove Theorem~\ref{thm:power}. A single double excitation of plane
+waves has too small a matrix element per unit volume. We instead
+form a positive density of orthogonal wave packets. The two orbitals
+of each pair acquire opposite boosts. Their direct densities are
+unchanged, but their transition densities have a positive Coulomb
+matrix element whose average stays bounded away from zero.
+
+\subsection{An isometric embedding}
+Fix $q=2$. Take $H=2\pi n$ with even integer $n\to\infty$ and fill the
+periodic momenta $m/n$, $m\in\Z^3$, $|m/n|\le k$, in both spins on
+$[0,H]^3$. Embed every periodic orbital $v$ into $L^2(\R^3)$ by
+\[
+ v\longmapsto \eta_H v_{\rm per},\qquad
+ \eta_H(x)=\prod_{\alpha=1}^3 e_H(x_\alpha).
+\]
+Choose a smooth $\beta$ equal to zero on $(-\infty,-1]$ and
+$\pi/2$ on $[1,\infty)$, with values in $[0,\pi/2]$. Take $e_H$
+equal to $\sin\beta(x)$ on $[-1,1]$, one on $[1,H-1]$,
+$\cos\beta(x-H)$ on $[H-1,H+1]$ and zero elsewhere.
+The squared cutoff has periodization one, proving isometry exactly.
+All embedded orbitals are in $H^1$.
+
+The reference density is $\rho_n\eta_H^2$ with
+$\rho_n=2H^{-3}\#\{m:|m/n|\le k\}\to1$.
+The bulk kinetic density tends to $K$ by a Riemann sum. Thus
+$I/H^3\to1$, $u=O(H^{-1})$ and the boundary strip has volume
+$O(H^2)$ with bounded density and kinetic density. Write $X_n$
+for the positive exchange energy of this Slater determinant, so
+$E_{\rm ind}=-X_n$. Then
+\begin{equation}\label{eq:slater}
+ \liminf_{n\to\infty}X_n/I\ge C_D .
+\end{equation}
+Indeed at each fixed displacement $y$ the bulk one-spin kernel is
+$H^{-3}\sum_{|m/n|\le k}\exp(i m\cdot y/n)\to p_k(y)$.
+The proportion of the cube with both points in the bulk tends to one.
+Fatou's lemma in the Slater exchange integral and
+\eqref{eq:reference} give \eqref{eq:slater}.
+
+\subsection{An extensive family of two-level systems}
+Let $m_0=3n$ and $\mathcal L=\{-m_0/2,\dots,m_0/2-1\}$.
+Rotate the occupied spatial modes with $m\in\mathcal L^3$ by a
+discrete Fourier transform. The cube lies inside the filled ball since
+$3\sqrt3/2<k$. The new embedded orbitals are $\varphi_j=\eta_H v_j$, where
+\[
+ v_j(x)=\frac{1}{H^{3/2}m_0^{3/2}}
+ \prod_{\alpha=1}^3\sum_{l\in\mathcal L}
+ \exp\left(i l(x_\alpha-y_{j,\alpha})/n\right),\qquad
+ y_j=(H/m_0)j,\quad j\in\{0,\dots,m_0-1\}^3.
+\]
+Set $\rho_*=(m_0/H)^3=(3/(2\pi))^3$.
+For $b_0=5$ the two spin orbitals
+$e^{ib_0 x_1}\varphi_j\uparrow$ and $e^{-ib_0 x_1}\varphi_j\downarrow$
+lie in unoccupied, orthogonal periodic bands before embedding, since
+$b_0-3/2>k$. The embedding preserves all these orthogonalities.
+
+Keep the remaining occupied modes as a fixed determinant. In a fixed
+order wedge onto it the $m_0^3$ normalized two-forms
+\begin{equation}\label{eq:twoform}
+ \sqrt{1-s^2}\,(\varphi_j\uparrow)\wedge(\varphi_j\downarrow)
+ -s\,(e^{ib_0 x_1}\varphi_j\uparrow)\wedge
+       (e^{-ib_0 x_1}\varphi_j\downarrow),\qquad 0<s<1/2 .
+\end{equation}
+The result is a normalized pure state of fixed particle number.
+Distinct configurations differ by at least two orbitals. Hence
+one-body expectations are diagonal in these configurations.
+The density is exactly unchanged. Opposite boosts cancel the
+current terms in each pair, adding
+$2b_0^2s^2\sum_j|\varphi_j|^2=2b_0^2s^2\rho_*\eta_H^2$
+to the kinetic density. For fixed $s$ the boundary contribution
+to $w$ vanishes and
+\begin{equation}\label{eq:wlimit}
+ w\ \longrightarrow\
+ w_\infty(s)=\sqrt{1+\frac{2b_0^2s^2\rho_*}{K}}-1
+ \asymp s^2\quad (s\downarrow0).
+\end{equation}
+
+\subsection{The off-diagonal gain}
+Every diagonal configuration has the same Hartree term. The
+exchange integral of any pair of spin orbitals is nonnegative
+by positivity of the Coulomb form on their transition density.
+Each reference exchange term survives with probability at least
+$(1-s^2)^2$ under the squared amplitudes of \eqref{eq:twoform}.
+Retaining only surviving terms bounds the mean diagonal indirect
+energy from above by $-(1-s^2)^2 X_n$.
+
+Off-diagonal two-body matrix elements vanish unless precisely one
+pair has switched. For pair $j$ the opposite spins remove the
+exchange contraction, and the surviving matrix element is
+\[
+ D_j=\iint\frac{|\varphi_j(x)|^2|\varphi_j(y)|^2
+               e^{ib_0(x_1-y_1)}}{|x-y|}\,dx\,dy.
+\]
+There is no permutation sign from the spectators, since each
+switched block has even degree and the two spin orbitals are kept
+in the same order. Summing the squared amplitudes of the other
+blocks gives one. The total cross term is therefore
+$-2s\sqrt{1-s^2}\sum_j D_j$.
+
+\subsection{An explicit lower coefficient}
+Write $d_j=|\varphi_j|^2$ and $d_j^{\rm per}=|v_j|^2$.
+Cauchy--Schwarz for the Coulomb form, using the test function
+$d_j e^{ib_0x_1}$ itself and then summing over $j$, gives
+\begin{equation}\label{eq:packetCS}
+ \sum_jD_j\ \ge\
+ 4\pi\frac{(\sum_j\int d_j^2)^2}{
+ b_0^2\sum_j\int d_j^2+\sum_j\int|\nabla d_j|^2}.
+\end{equation}
+Indeed the inverse form has multiplier $|p|^2/(4\pi)$ and
+$|\nabla(d_je^{ib_0x_1})|^2=|\nabla d_j|^2+b_0^2d_j^2$.
+
+Here both sums can be evaluated to leading order. In one coordinate
+the packet density has Fourier coefficients of modulus
+$(1-|l|/m_0)_+/H$ at frequency $l/n$. The two finite sums
+\[
+ \sum_{|l|<m_0}(m_0-|l|)^2=\frac{2m_0^3+m_0}3,\qquad
+ \sum_{|l|<m_0}l^2(m_0-|l|)^2=\frac{m_0^5-m_0}{15}
+\]
+give by Parseval, on one period cube $C_H$,
+\begin{align*}
+ \int_{C_H}(d_j^{\rm per})^2
+ &=\left(\frac{2m_0^3+m_0}{3Hm_0^2}\right)^3
+ \longrightarrow \frac1{\pi^3},\\
+ \frac{\int_{C_H}|\nabla d_j^{\rm per}|^2}
+      {\int_{C_H}(d_j^{\rm per})^2}
+ &=\frac{3(m_0^4-1)}{5n^2(2m_0^2+1)}\longrightarrow\frac{27}{10}.
+\end{align*}
+Passing to the embedded orbitals changes either sum over $j$ by
+$O(H^2)$. In fact $\sum_j |v_j|^2=\rho_*$ and
+$\sum_j|\nabla v_j|^2\le (27/4)\rho_*$ pointwise by unitarity.
+Thus both $\sum_j(d_j^{\rm per})^2$ and
+$\sum_j|\nabla d_j^{\rm per}|^2$ are bounded pointwise, as are their
+cutoff versions. They differ from their period-cube integrands
+extended by zero only in the boundary strips. Dividing
+\eqref{eq:packetCS} by $m_0^3$ yields
+\[
+ \liminf_{n\to\infty}m_0^{-3}\sum_jD_j
+ \ge D_*=\frac{40}{277\pi^2}.
+\]
+Using \eqref{eq:slater} and $I/H^3\to1$ gives
+\begin{equation}\label{eq:lowergain}
+ \liminf_{n\to\infty}(-E_{\rm ind}/I-C_D)
+ \ge 2s\sqrt{1-s^2}\rho_* D_*-(2s^2-s^4)C_D .
+\end{equation}
+Divide by $\sqrt{w_\infty(s)}$ from \eqref{eq:wlimit} and let
+$s\downarrow0$. The resulting lower coefficient is
+$2D_*\sqrt{\rho_* K}/5>1/250$.
+Choose $s$ tending to zero and then $n$ sufficiently large at each
+step to keep the ratio above $1/250$, to have
+$w_\infty(s)/2\le w\le 2w_\infty(s)$ and $u\le e^{-1/s}$.
+Pass to a decreasing subsequence of $w$.
+This proves Theorem~\ref{thm:power}. In particular no uniform
+error $O(u^a+w^b)$ is possible with $a>0$ and $b>1/2$.

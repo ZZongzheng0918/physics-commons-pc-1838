@@ -1,0 +1,37 @@
+\section{Numerical scale and open questions}
+
+For a fixed comparison coefficient $L=1.5765$, let $t_*$ solve
+$C_D+(250+255/\sqrt k)t_*\log^{3/2}(4/t_*)=L$ in $(0,10^{-3})$.
+A strict improvement is guaranteed in the rectangle
+$u<k t_*^3$, $w<t_*^2$. The following numbers are rounded.
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$q$ & $C_D$ & $t_*$ & $k t_*^3$ & $t_*^2$\\
+\midrule
+1&0.930526&$4.4184\cdot10^{-5}$&$3.3622\cdot10^{-13}$&$1.9522\cdot10^{-9}$\\
+2&0.738559&$5.6900\cdot10^{-5}$&$5.6992\cdot10^{-13}$&$3.2376\cdot10^{-9}$\\
+4&0.586194&$6.5605\cdot10^{-5}$&$6.9333\cdot10^{-13}$&$4.3040\cdot10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the formula at $q=2$, $u=10^{-18}$ and $w=10^{-12}$
+gives $0.761970$. This is a choice of dimensionless inputs.
+The constants are conservative, and a smaller comparison value $L$
+would shrink these rectangles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{envelope.pdf}
+\caption{The coefficient in \eqref{eq:main} when $u/k\le w^{3/2}$.
+The curves evaluate a sufficient inequality. No measured data are used.}
+\label{fig:regime}
+\end{figure}
+
+The logarithm has two sources in the proof. Summing the transfers
+over dyadic bands costs a square root of the number of bands.
+The integral of the long-window variance error is critical in the
+radius, contributing another logarithm. The paired states rule out a
+better power of $w$ but do not decide either loss. Determining the
+optimal dependence on $u$ would also require examples in which
+density variation dominates the kinetic contribution.

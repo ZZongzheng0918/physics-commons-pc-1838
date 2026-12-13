@@ -1,0 +1,83 @@
+\section{A spatially local form}\label{sec:local}
+
+A large kinetic excess in one region can saturate the global estimate.
+The next result allows a separate decision in each ball. Write
+$\mathcal F_q(u,w)$ for the coefficient in Theorem~\ref{thm:global}.
+For a physical ball $B=B_{d/2}(y)$ of diameter $d$ set
+\[
+ I_B=\int_B\rho^{4/3},\quad S_B=\int_{\partial B}\rho\,dS,
+\]
+\[
+ u_B=\frac{\int_B|\nabla\rho|+S_B}{I_B},\quad
+ w_B=\frac{\int_B(\sqrt{\rho T/K}-\rho^{4/3})_++S_B/(2\sqrt K)}{I_B}.
+\]
+Terms with $I_B=0$ have zero weight. The surface integral is used
+for almost every radius.
+
+\begin{theorem}[Local interpolation]\label{thm:local}
+For every length $a>0$, introduce the probability law
+\[
+ d\mathcal P_a(d)=\tfrac13 e^{-d/a}
+ \left(\frac{d^2}{a^3}+\frac d{a^2}\right)\,dd,\qquad d>0.
+\]
+Then, with $N=\int\rho$ for a mixed state,
+\[
+ E_{\rm ind}\ge
+ -\int_0^\infty d\mathcal P_a(d)\int_{\R^3}
+       \frac{I_B\mathcal F_q(u_B,w_B)}{|B|}\,dy-\frac{N}{2a}.
+\]
+\end{theorem}
+\begin{proof}
+Retain particles with amplitude $\xi$ equal to one up to radius
+$d/2-\eta$, falling linearly to zero at radius $d/2$ and vanishing
+outside. The first-copy state from the isometry used in
+Section~\ref{sec:windows} has field $\xi U$ and density
+$\rho_\xi=\xi^2\rho$. Its kinetic density is $T_\xi=|\nabla(\xi U)|^2$.
+The triangle inequality gives
+\begin{align*}
+ \int|\nabla\rho_\xi|&\le\int_B|\nabla\rho|+2\int\xi|\nabla\xi|\rho,\\
+ \int(\sqrt{\rho_\xi T_\xi/K}-\rho_\xi^{4/3})_+
+ &\le\int_B(\sqrt{\rho T/K}-\rho^{4/3})_+
+ +\int(\xi^2-\xi^{8/3})\rho^{4/3}
+ +K^{-1/2}\int\xi|\nabla\xi|\rho.
+\end{align*}
+By radial differentiation $\int\xi|\nabla\xi|\rho\to S_B/2$
+for almost every radius. Both Coulomb terms converge separately by
+domination. Applying Theorem~\ref{thm:global} before passing to the
+limit and using continuity and monotonicity of its coefficient gives
+$E_B\ge-I_B\mathcal F_q(u_B,w_B)$, where $E_B$ restricts both
+endpoints of each interaction to $B$.
+
+The center average of the product of two indicators, divided by
+volume, is $\omega_d(r)=\1_{\{r\le d\}}(1-3r/(2d)+r^3/(2d^3))$
+at separation $r$. The ball decomposition of radial kernels
+\cite{HS} here takes the form
+$\int\omega_d(r)d\mathcal P_a(d)=e^{-r/a}$.
+Indeed $\omega_d$ and its first derivative vanish at $r=d$, and
+integrating the inner second derivative $3r/d^3$ gives $e^{-r/a}/a^2$.
+Both sides vanish at infinity. Thus the averaged $E_B$ is exactly
+the indirect energy for the Yukawa kernel. The residual
+$(1-e^{-r/a})/r$ has value $1/a$ at zero and nonnegative Fourier
+transform $4\pi(|p|^{-2}-(|p|^2+a^{-2})^{-1})$.
+Its quadratic form on the empirical measure minus the mean density
+has nonnegative expectation. Deleting self-pairs costs $N/(2a)$.
+\end{proof}
+
+\paragraph{Separated regions.}
+As an illustration, take two copies of the reference cube in
+Section~\ref{sec:sharp}, with supports separated by at least $H^2$.
+Use a single determinant and multiply the orbitals of the second
+cube by $e^{iHx_1}$. The common boost preserves the exact pair
+energy. The global $w$ diverges because the reference current
+vanishes and the boost adds $H^2\rho$ in that cube. Take $a=\sqrt H$.
+Each cube contributes mass $I_{\rm cube}$ in the ball average of
+$I_B/|B|$. Diameters above the separation have vanishing probability.
+On balls meeting only the first cube the bulk numerators of $u_B,w_B$
+have averages $o(I_{\rm cube})$ with measure $dy\,d\mathcal P_a/|B|$.
+The corresponding surface cost is at most
+$N_{\rm cube}\int(6/d)d\mathcal P_a=4N_{\rm cube}/a$.
+Consequently under the normalized $I_B$ weight both arguments go to
+zero in probability there. By boundedness, the first cube contributes
+the Dirac coefficient in the limit. Using $L$ on the other cube gives
+$\limsup(-E_{\rm ind}/I)\le(C_D+L)/2$, strictly less than the coefficient
+selected by the global estimate at $L=1.5765$.
