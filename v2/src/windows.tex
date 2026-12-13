@@ -1,0 +1,212 @@
+\section{Number fluctuations at two scales}\label{sec:windows}
+
+Use the Gaussian $f(y)=\exp(-|y-z|^2/(2r^2))$ at a fixed level,
+with $r>0$. Write
+\[
+ V=\int f=c r^3,\quad c=(2\pi)^{3/2},\qquad V_2=\int f^2=2^{-3/2}V,
+ \quad W=\Tr P f Q f P .
+\]
+Here $W$ is the reference number variance. We have
+\begin{equation}\label{eq:W}
+ 0\le W\le V_2,\qquad W\le 0.3V/(kr).
+\end{equation}
+Indeed $W/V_2$ is the fraction of the momentum ball lost under a
+translation $p$, averaged with law $|\widehat f(p)|^2dp/V_2$.
+At distance $s\le2k$ the lost fraction is
+$3s/(4k)-s^3/(16k^3)$, by the volume of two spherical caps.
+It is bounded by $3s/(4k)$ at all distances and the mean distance
+is $2/(\sqrt\pi r)$.
+
+\subsection{Local defects and density leakage}
+Below, $0<r\le1/t$. For $j=1,2$ write $V_j=\int f^j$ and set
+\[
+ m_j=\int f^j b,\qquad
+ h_j=\Tr f^{j/2}P(1-\Gamma_\ell)P f^{j/2},\qquad
+ p_j=\Tr f^{j/2}Q\Gamma_\ell Q f^{j/2}.
+\]
+We claim
+\begin{align}
+ \av{p_j}&\le23tV_j,\qquad \av{h_j}\le26tV_j,\label{eq:local}\\
+ \av{|m_j-V_j|}&\le 7t\Lambda V_j,\qquad
+ \av{|m_j-V_j|}\le 6tV_j\quad (r\le1).\label{eq:leak}
+\end{align}
+For the first two estimates use \eqref{eq:unweighted} and integrate
+the center over all space for the positive trace terms there.
+The extra hole term involves $1-\chi^2$. The measure $q|p_k(y)|^2dy$
+has mass one and tail at most $2/(ks)$ beyond radius $s$ by the following computation. For $a=ks\le2$ use the mass.
+For $a\ge2$ the tail equals $6/\pi$ times
+\begin{align*}
+ \int_a^\infty\frac{(\sin v-v\cos v)^2}{v^4}\,dv
+ &=\int_a^\infty\frac{\cos^2 v}{v^2}\,dv+
+ \frac{\sin^2 a}{a^3}-2\int_a^\infty\frac{\sin^2 v}{v^4}\,dv\\
+ &\le\frac1{2a}+\frac1{2a^2}+\frac1{a^3}\le\frac1a .
+\end{align*}
+Integrate the mixed term by parts for the identity and the oscillating
+part of $\cos^2 v=(1+\cos(2v))/2$ once for the inequality.
+Since $\chi(z)^2=1$ on $G_\ell$,
+\[
+ \av{1-\chi^2(z+v+y)}
+ \le U_*|v|+\min(J,U_*|y|).
+\]
+Average $v$ against the centered normalized Gaussian of exponent $j$,
+whose mean length is at most $\sqrt3r$. Average $y$ against the kernel
+measure. Integrate the tail bound to obtain
+\[
+ 0.26kt^2\sqrt3 r+
+ 0.26t^2\left(1+2\log(4/t^2)\right)\le3t ,
+\]
+where $J\le1.01$, $k<4$ and $t\le10^{-3}$.
+
+For \eqref{eq:leak}, clamp $b$ to $[t,t^{-6}]$.
+At $z\in G_\ell$ no clamping occurs and $|b(z)-1|\le e^{4t}-1$.
+At a displaced point the lost low values cost at most $Jt$.
+For each displacement the high values are bounded by extending
+the center integral, after translation, to all of space. This costs at most
+\[
+ \int d\nu\int b\1_{\{b>t^{-6}\}}\,dz
+ =\frac1{\delta I}\int\rho(x)
+ \int_{-\infty}^{\log(\rho(x)t^6)}e^{\ell/3}\,d\ell\,dx=3t/8 .
+\]
+The total variation of the clamped field integrated in $d\nu$ is
+$7u\log(1/t)/\delta$, since $d\nu\,dz\,|\nabla_z b|=d\ell\,dx\,|\nabla\rho|/(\delta I)$
+and the active interval in $\ell$ has length $7\log(1/t)$. Subtract the low constant to apply the translation estimate.
+Altogether the normalized cost is at most
+\[
+ J(e^{4t}-1+t)+3t/8+
+ 7\sqrt3 r\,u\log(1/t)/\delta .
+\]
+This gives both bounds, using $u\le kt^3$.
+
+\subsection{Short scales via normal ordering}
+Let $F$ be the expectation in the original dilated state of
+$\sum_{i\ne j}f(x_i)f(x_j)$. Set
+$F_0=V^2-\Tr[(\sqrt f P\sqrt f)^2]$.
+Use $S=T_{\mathrm{Id}}=\dg(\chi P f Q\chi)$ in the notation of
+Lemma~\ref{lem:transfer}. Write $x_0=\|S\Omega_\ell\|$. Then
+\begin{equation}\label{eq:comm}
+ \|S^*\Omega_\ell\|^2\le x_0^2+W.
+\end{equation}
+In fact $[\dg(A),\dg(A)^*]=\dg(AA^*-A^*A)$ and
+$\|\chi P f Q\chi\|_{\HS}^2\le W$.
+
+We give the details of normal ordering because an unconstrained
+second moment of excited particle number would spoil the estimate.
+Choose an orthonormal basis $(e_i)$, put $g_i=\sqrt f e_i$, and set
+$b_i=a(\chi P g_i)$ and $c_i=a(\chi Q g_i)$, using the fermionic
+annihilation operator $a$. The sum of the squared norms of
+$(b_i+c_i)(b_j+c_j)\Omega_\ell$ equals the factorial moment for
+weights $\chi^2 f$ and is at most $F$. Indeed the full sum corresponds to the
+ordered distinct-particle operator with a copy of
+$\sum_i|\chi g_i\rangle\langle\chi g_i|=\chi^2 f$
+on each leg. These multiplication operators are bounded by $f$,
+so comparison holds configuration by configuration.
+
+\paragraph{Retention.}
+The contribution of $b_i b_j$ alone is at least $F_0-2Vh_1$.
+To see this, use the isometry
+$g\mapsto(\chi g,\sqrt{1-\chi^2}\,g)$ and restrict the induced state
+to the first copy. Its normal-ordered correlations are those of the
+original state with $\chi$ applied to every test vector. More explicitly, for the isometry $J_\chi$ above take
+$\bigoplus_n\wedge^n J_\chi$ and trace out the second Fock factor
+with the first factor ordered first. Annihilation in the first copy
+intertwines this isometry with annihilation at
+$J_\chi^*(g,0)=\chi g$, as follows on decomposable wedges.
+Move all annihilators onto the ket and all creators onto the bra.
+This proves the statement for normal-ordered products and preserves
+the finite particle cutoff. In this retained state the operators for the leading term are $a(Pg_i)$.
+Diagonalize the Gram matrix of the $Pg_i$ in a finite span, with
+eigenvalues $v_i$. Distinct normalized modes have commuting
+occupation projections $n_i$, and $n_i n_j\ge n_i+n_j-1$.
+Summing with weights $v_i v_j$ over distinct indices gives the
+claim, since the total hole weight tends to $h_1$ and $\sum_i v_i$
+tends to $V$. Omit zero modes.
+
+\paragraph{Contractions in the original state.}
+Return now to the original state. Keep only the leading square and
+its cross terms, discarding the squared remainder. Write
+$B_0=\dg(\chi P f P\chi)$, so $0\le B_0\le V$ by exclusion.
+Indeed a positive trace-class operator has second quantization
+bounded by its trace, by diagonalizing into occupation projections.
+Here $\Tr(\chi P f P\chi)\le V$. In expectation the two equal mixed cross sums and the double
+excitation sum are given by
+\begin{align}
+ \sum_{ij} b_j^* b_i^* b_i c_j &= B_0 S-T_{C_1},
+ &C_1&=\sqrt f P\chi^2 P\sqrt f,\label{eq:normal}\\
+ \sum_{ij} b_j^* b_i^* c_i c_j &= S^2-T_{C_2},
+ &C_2&=\sqrt f Q\chi^2 P\sqrt f.\notag
+\end{align}
+In $B_0 S$ contract $b_i$ with $b_j^*$, producing the Gram
+matrix of $\chi Pg_i$. In $S^2$ contract $c_i$ with $b_j^*$,
+producing $\langle\chi Qg_i,\chi Pg_j\rangle$. In both cases
+the two sign changes in the uncontracted product cancel.
+The other mixed term agrees by exchanging $i,j$.
+
+For clarity, $\|C_1\|\le V$ and $\|C_2\|\le\sqrt V$ follow from
+$\|P\sqrt f\|_{\HS}^2=V$. There is also a small-window
+bound $\|C_2\|\le V/q$. In each spin component put
+$p_x(y)=p_k(y-x)$, so $\langle p_x,p_y\rangle=p_k(x-y)$ and
+$\|p_x\|_2^2=1/q$. The kernel of $Q\chi^2P$ in this component is
+\[
+ \langle p_x,(\chi^2(x)-\chi^2)p_y\rangle .
+\]
+Its modulus is at most $1/q$. Multiplication by $\sqrt f$ on
+both sides gives a Hilbert--Schmidt bound $V/q$ per spin, hence
+the same operator bound for the direct sum. This argument uses
+the scalar spatial cutoff. The $\chi^2$ terms cannot be discarded.
+All identities follow first with finite sums replacing $f$ by
+$\sqrt f\,\Pi_n\sqrt f$ for increasing finite-rank projections
+$\Pi_n\uparrow1$. The one-body factors converge strongly with uniform
+bounds, their compressions to $P$ converge in trace norm and
+second quantization preserves this strong convergence on the
+cutoff space. For the compression, the trace-norm error is
+$\|(1-\Pi_n)\sqrt f P\|_{\HS}^2\to0$. For the factorial sums
+use strong convergence of the tensor products on the two distinct
+legs. Products of the uniformly bounded one-body sums converge
+strongly as well.
+
+By \eqref{eq:comm}, $|\EE_\ell S^2|\le x_0^2+\sqrt W x_0$.
+Before applying \eqref{eq:X} use $C_1/V$ and $C_2/\sqrt V$,
+both contractions. The two mixed terms including their conjugates
+cost at most $4(Vx_0+\|T_{C_1}\Omega_\ell\|)$. The double term
+costs at most $2(x_0^2+\sqrt W x_0+\|T_{C_2}\Omega_\ell\|)$.
+Using $W\le V$, $\av{x_0}\le\sqrt J XV$ and
+$\av{x_0^2}\le X^2V^2$ yields
+\begin{equation}\label{eq:short}
+ \av{(F_0-F)_+}\le 2V\av{h_1}
+ +8\sqrt J XV^2+2X^2V^2+4\sqrt J XV^{3/2}.
+\end{equation}
+Here the right side before averaging is a sum of nonnegative errors,
+so taking a positive part is legitimate.
+
+\subsection{Long scales via a commutator}
+Let $N_f=\dg(f)$ in the original state and
+$\sigma^2=\mathrm{Var}_\ell N_f$. Because $f$ commutes with $\chi$,
+\begin{align*}
+ \operatorname{Re}\EE_\ell[S,N_f]
+ &\ge W-h_2-p_2-|\EE_\ell T_{C_3}|,\qquad
+ C_3=\sqrt f(Q-P)\sqrt f .
+\end{align*}
+Indeed
+\[
+ [P f Q,f]=P f Q f P-Q f P f Q+P f(Q-P) f Q .
+\]
+The diagonal blocks are $P f Q f P$
+and $-Q f P f Q$, whose losses are bounded by the two local traces since $fQf\le f^2$ and $fPf\le f^2$.
+The off-diagonal block gives $C_3$, a contraction.
+With $D=h_2+p_2+|\EE_\ell T_{C_3}|$, centering $N_f$ and applying
+\eqref{eq:comm} yields
+\[
+ W-D\le\sigma(\sqrt{W+x_0^2}+x_0),\qquad
+ \sigma^2\ge W-2D-2\sqrt W x_0 .
+\]
+For $W=0$ or $D\ge W$ the bound on the variance is immediate.
+For $D<W$, rationalization gives
+$\sigma\ge(1-D/W)(\sqrt{W+x_0^2}-x_0)
+\ge\sqrt W-D/\sqrt W-x_0$. Use
+$\sigma^2\ge2\sqrt W\sigma-W$, valid even if the lower bound on
+$\sigma$ is negative. Consequently
+\begin{equation}\label{eq:long}
+ \av{(W-\sigma^2)_+}\le98tV_2+2\sqrt J XV+2\sqrt{JW}XV .
+\end{equation}
+The last term gains a factor $r^{-1/2}$ from \eqref{eq:W}.
+This changes the long-scale power loss into a logarithm.

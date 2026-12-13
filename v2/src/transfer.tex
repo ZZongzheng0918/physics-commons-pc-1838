@@ -1,0 +1,161 @@
+\section{A particle--hole transfer estimate}\label{sec:transfer}
+
+Work in the original dilated state at level $\ell$, represented by a
+unit vector $\Omega_\ell$ with an auxiliary purification if necessary.
+Write $\dg(A)$ for second quantization, acting as a sum of copies of
+$A$ in each particle sector. Denote by $\EE_\ell$ its state expectation.
+For level and center dependent scalars write
+\[
+ \av{F}=\int d\nu(\ell)\int_{G_\ell} F(\ell,z)\,dz,\qquad
+ \|F\|_{\rm av}=\av{|F|^2}^{1/2}.
+\]
+The bracket has mass $J$. We use $\HS$ for the Hilbert--Schmidt norm.
+The next lemma applies to every nonnegative bounded integrable window,
+without a restriction on its spatial support.
+
+\begin{lemma}[Transfer between opposite sides of the Fermi surface]
+\label{lem:transfer}
+Let $f=f_0(\,\cdot-z)$ with $0\le f_0\le1$,
+$V=\int f_0$, and let $C=C_{\ell,z}$ be any measurable family of
+one-particle contractions. Set
+\[
+ T_C=\dg(\chi P\sqrt f\,C\sqrt f\,Q\chi),\qquad
+ X=72t\sqrt{\Lambda}.
+\]
+Then
+\begin{equation}\label{eq:X}
+ \big\|\,\|T_C\Omega_\ell\|\,\big\|_{\rm av}\le XV .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For inner and outer momentum projections $E\le P$, $F\le Q$,
+let $T_{E,F}$ have $E,F$ in place of $P,Q$.
+Write $\alpha_E$ for the spin-summed diagonal density of $E$, equal
+to the momentum volume divided by $|B_k|$, and similarly for $F$.
+Define
+\[
+ p_F^{\rm loc}=\Tr \sqrt f F\Gamma_\ell F\sqrt f,\qquad
+ h_E^{\rm loc}=\Tr\sqrt f E(\chi^2-\Gamma_\ell)E\sqrt f.
+\]
+For a finite inner band,
+\begin{equation}\label{eq:particle}
+ \|T_{E,F}\Omega_\ell\|\le\sqrt{\alpha_E V p_F^{\rm loc}} .
+\end{equation}
+If $F$ has finite volume, reversing the order of creation and
+annihilation gives
+\begin{equation}\label{eq:hole}
+ \|T_{E,F}\Omega_\ell\|\le\sqrt{\alpha_F V h_E^{\rm loc}}+
+ \left|\Tr C\sqrt f F\chi^2 E\sqrt f\right|.
+\end{equation}
+To see both estimates put $A=\chi E\sqrt f$ and $B=\chi F\sqrt f$.
+Our annihilator $a(v)$ is antilinear in $v$, with
+$\{a(v),a^*(u)\}=\langle v,u\rangle$. For an orthonormal basis
+$(e_i)$ use first the expansion
+\[
+ T_{E,F}=\dg(ACB^*)=\sum_i a^*(ACe_i)a(Be_i).
+\]
+Cauchy--Schwarz in $i$ bounds the norm on $\Omega_\ell$ by
+$\|AC\|_{\HS}(\sum_i\|a(Be_i)\Omega_\ell\|^2)^{1/2}$.
+Here $\|AC\|_{\HS}^2\le\|A\|_{\HS}^2\le\alpha_E V$,
+and the second squared factor is $p_F^{\rm loc}$. This argument
+allows $F=Q$, since the particle trace is finite even then.
+
+For finite-volume $F$ instead expand as
+$\sum_i a^*(Ae_i)a(BC^*e_i)$ and use
+\[
+ \{a(BC^*e_i),a^*(Ae_i)\}=\langle BC^*e_i,Ae_i\rangle .
+\]
+The sum of these scalars is $\Tr(CB^*A)$, absolutely convergent
+because $A,B$ are Hilbert--Schmidt. The reversed order costs
+$\|BC^*\|_{\HS}\le\sqrt{\alpha_F V}$ times
+\[
+ \left(\sum_i\|a^*(Ae_i)\Omega_\ell\|^2\right)^{1/2}
+ =\left(\Tr A^*(1-\gamma_\ell)A\right)^{1/2}
+ =\sqrt{h_E^{\rm loc}} .
+\]
+No commutation of $C$ with the windows or bands is needed.
+Finite partial sums correspond to $AC\Pi_mB^*$ or
+$A\Pi_mCB^*$, where $\Pi_m$ projects on the first $m$ basis vectors.
+Both converge strongly with uniform bounds, hence also on the
+state after second quantization. The square sums above control
+the tails in the corresponding factorizations. We always work
+in the original dilated state, without a factorization hypothesis
+on its higher correlations.
+
+In each nonnegative trace enlarge the integration in $z$ to all
+centers. By Tonelli $\int f_0(y-z)\,dz=V$, so the subband formulas
+from Section~\ref{sec:momentum} give
+\[
+ \av{p_F^{\rm loc}}\le V\int_F n,\qquad
+ \av{h_E^{\rm loc}}\le V\int_E(C_A-n),
+\]
+where a momentum projection also denotes its region of integration.
+
+\paragraph{The scalar term.}
+For $F$ an outer shell between $k$ and $\kappa\le\sqrt{3/2}\,k$,
+$F\chi^2 E=[F,\chi^2]E$. Hence
+\begin{equation}\label{eq:scalar}
+ \left\|\Tr C\sqrt f F\chi^2 E\sqrt f\right\|_{\rm av}
+ \le V\sqrt{\alpha_E}
+ \left(\int\|[F,\chi^2]\|_{\HS}^2\,d\nu\right)^{1/2}
+ \le 6V\sqrt{\alpha_E}\,t\sqrt\Lambda .
+\end{equation}
+For the first inequality use the product of Hilbert--Schmidt norms
+of $\sqrt f[F,\chi^2]$ and $E\sqrt f$, and integrate over all centers.
+To prove the second, the kernel of a momentum ball of radius $b_0$ per
+spin is
+\[
+ p_{b_0}(y)=
+ \frac{\sin(b_0|y|)-b_0|y|\cos(b_0|y|)}{2\pi^2 |y|^3}.
+\]
+The measure $q|p_\kappa-p_k|^2dy$ has mass $\alpha_F\le1$.
+Its tail above radius $s$ is at most $40/(ks)$. For $ks\ge1$ use
+$|p_\kappa-p_k|\le(3+\sqrt{3/2})k/(2\pi^2|y|^2)$ and integrate,
+using $qk^3=6\pi^2$. For smaller $s$ the mass bound suffices.
+Since $0\le\chi^2\le1$, the squared translation difference integrated
+in space and level is at most $\min(2A,U_*|y|)$. Integrating this
+majorant against the kernel measure, put $s=k|y|$.
+Since $0.26\cdot12>2A$, the majorant is bounded by
+$0.26t^2\min(s,12/t^2)$. The layer-cake formula bounds the squared commutator
+integral in \eqref{eq:scalar} by
+\[
+ 0.26t^2\int_0^{12/t^2}\min(1,40/s)\,ds\le36t^2\Lambda .
+\]
+
+Indeed the integral on the previous line is
+$40[1+\log(0.3/t^2)]\le80\Lambda$. The radius condition here
+matters because the shell mass is $(\kappa/k)^3-1$.
+
+\paragraph{Partition of transfers.}
+Set $d_j=2^{-j}$, $0\le j\le m=\lfloor\log_2(1/t)\rfloor$.
+Use bands $d_j/2<\lambda\le d_j$ for $j<m$ and
+$0\le\lambda\le d_m$ for the last band. Denote their inner and outer
+parts by $P_j,Q_j$. Write $E_j=\sum_{i\ge j}P_i$ and
+$F_j=\sum_{i>j}Q_i$. Every ordered pair of momenta crossing the
+surface belongs to exactly one rectangle in
+\[
+ T_C=\sum_{j=0}^m T_{E_j,Q_j}+\sum_{j=0}^{m-1}T_{P_j,F_j}.
+\]
+An inner index $i$ and an outer index $j$ enter the first sum
+if $i\ge j$ and the second at index $i$ if $i<j$. Only $Q_0$
+has infinite volume. All $F_j$ are finite shells with outer
+radius at most $k\sqrt{1+d_j/2}$. Here $\alpha_{E_j}\le3d_j/2$ and
+$\alpha_{F_j}\le(1+d_j/2)^{3/2}-1\le d_j$.
+Use $d_j\le2\lambda$ on nonfinal bands and
+$t\le d_m<2t$ on the last one. The two weighted sums satisfy
+\[
+ \sum_j d_j\int_{Q_j}n\le 2Z+2tD_+\le286t^2,\qquad
+ \sum_j d_j\int_{P_j}(C_A-n)\le 2Z+2tD_-\le286t^2.
+\]
+For the first sum use \eqref{eq:particle}. For the second sum use
+\eqref{eq:hole} and \eqref{eq:scalar}. Minkowski in the averaged
+norm, Cauchy--Schwarz over the bands and $m+1\le1.45\Lambda$ give
+the coefficient of $Vt\sqrt\Lambda$ at most
+\[
+ \sqrt{1.5\cdot286\cdot1.45}+\sqrt{286\cdot1.45}
+ +\frac{6\sqrt{1.5}}{1-2^{-1/2}}<72 .
+\]
+This proves \eqref{eq:X}. The scalar term is needed because the
+spatial cutoff mixes orthogonal momentum bands.
+\end{proof}

@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=27mm,top=25mm,bottom=26mm,headheight=14pt,headsep=9mm]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,50,72}
+\definecolor{teal}{RGB}{0,99,99}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={Kinetic control of the indirect Coulomb energy near the Dirac limit},
+  pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\dg}{\mathrm d\Gamma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\HH}{\mathfrak h}
+\newcommand{\NN}{N_{\max}}
+\newcommand{\deficit}{v_{\rm kin}}
+\newcommand{\jd}{\mathbf j}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Kinetic control of the indirect Coulomb energy}
+\fancyhead[R]{\small\color{ink}Z. Zhang}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{teal} MATHEMATICAL PHYSICS \quad$\cdot$\quad WORKING PAPER V2 \quad$\cdot$\quad 13 DECEMBER 2026}\par
+\vspace{1.4em}
+{\LARGE\bfseries\color{ink} Kinetic control of the indirect Coulomb energy\\[0.2em] near the Dirac limit\par}
+\vspace{1.05em}
+{\large Zongzheng Zhang}\par
+\vspace{0.25em}
+{\itshape Tsinghua University}
+\end{center}
+\begin{abstract}
+We give a lower bound on the indirect Coulomb energy of three-dimensional
+fermions, uniform in particle number. Its coefficient approaches the
+Dirac exchange value with error $O_q(t\log^{3/2}(4/t))$ for
+$t=\max\{(u/k)^{1/3},\sqrt w\}$. Here $k$ is the Fermi momentum at
+unit density, $u$ measures density variation and $w$ is the
+density-weighted mean of $(\sqrt R-1)_+$, where $R$ compares the
+positive kinetic density with its free-gas value. A bounded dispersion
+and a particle--hole estimate on both sides of the Fermi surface
+give the bound. The same argument controls the weighted mean of
+$|\sqrt R-1|$ by $151t^2$. For two spin values, coherent double
+excitations in orthogonal wave packets give pure states for which
+$-E_{\rm ind}/\int\rho^{4/3}$ exceeds the Dirac coefficient by
+at least $\sqrt w/250$ even when $u$ decays faster than every
+positive power of $w$. This rules out a larger kinetic
+power, leaving a logarithmic gap. We also derive a spatial estimate
+with explicit surface and screening costs and exhibit a gain for
+a state of zero current.
+\end{abstract}
+
+\section{Problem and results}
+How much can correlations lower the Coulomb energy of a gas whose
+density varies slowly and whose local kinetic energy is close to
+that of free fermions? Lieb asked for an interpolation between
+Dirac exchange and the Lieb--Oxford estimate using the density and
+the kinetic density \cite[pp.~3--4]{BD}. We obtain a one-sided energy
+bound in terms of two global parameters and a version averaged over
+physical balls. The local version pays for the boundary and for
+screening. A pointwise interpolation without such costs remains open.
+
+Consider a normalized antisymmetric $H^1$ state of $N$ particles over
+$\HH=L^2(\R^3;\mathbb C^q)$ with $q\ge1$ an integer. Write $\rho$
+for the spin-summed density and $T$ for the positive kinetic density,
+with $\int T=\sum_i\|\nabla_i\Psi\|_2^2$ (no factor $1/2$).
+The indirect Coulomb energy is
+\[
+ E_{\rm ind}=\EE\sum_{i<j}\frac1{|x_i-x_j|}
+ -\frac12\iint_{\R^3\times\R^3}\frac{\rho(x)\rho(y)}{|x-y|}\,dx\,dy .
+\]
+Use the Fermi momentum at unit density, the kinetic coefficient and
+the Dirac coefficient
+\[
+ k=(6\pi^2/q)^{1/3},\qquad K=\tfrac35 k^2,\qquad
+ C_D=\frac{3k}{4\pi}=\frac34\left(\frac6{\pi q}\right)^{1/3}.
+\]
+Set $I=\int\rho^{4/3}$, $d\mu=\rho^{4/3}dx/I$ and
+$R=T/(K\rho^{5/3})$ on $\{\rho>0\}$. Our two dimensionless quantities are
+\begin{equation}\label{eq:parameters}
+ u=\frac{\int|\nabla\rho|}{I},\qquad
+ w=\int(\sqrt R-1)_+\,d\mu
+ =\frac1I\int\big(\sqrt{\rho T/K}-\rho^{4/3}\big)_+ .
+\end{equation}
+The kinetic condition is one-sided. Large ratios on small sets can
+matter even if $R$ converges to one in probability \cite{Li}.
+Here and below the vacuum has zero energy, with all
+weighted contributions set to zero. For a nonzero integrable density,
+$u=0$ is impossible on $\R^3$. The value at the origin below is a
+continuous extension.
+
+Call $L$ admissible if the classical density-only inequality
+$E_{\rm ind}\ge-LI$ holds for all fixed particle counts and all
+symmetric position laws of finite energies with $I<\infty$.
+We take $C_D\le L\le B_*=8\pi/(3\sqrt3)$. Section~\ref{sec:coulomb}
+proves admissibility of $B_*$ directly. Any better admissible
+constant can be used. The filled states in Section~\ref{sec:sharp}
+give the necessary lower limit $C_D$ (the filled-ball argument
+works with all $q$ spin labels).
+
+\begin{theorem}[Explicit interpolation]\label{thm:global}
+Put $t=\max\{(u/k)^{1/3},\sqrt w\}$ and take $L$ as above.
+Then $E_{\rm ind}\ge-I\mathcal F_q(u,w)$ with
+\begin{equation}\label{eq:main}
+ \mathcal F_q(u,w)=
+ \begin{cases}
+ \displaystyle\min\left\{L,\ C_D+
+ \left(250+\frac{255}{\sqrt k}\right)t\log^{3/2}(4/t)\right\},
+       &0<t\le10^{-3},\\[3pt]
+ L,&t>10^{-3},\\
+ C_D,&t=0 .
+ \end{cases}
+\end{equation}
+The same assertion holds for mixtures of sectors up to any finite
+particle cutoff, with finite mean kinetic energy and the Hartree
+term of the mean density.
+\end{theorem}
+
+For $\Lambda=\log(4/t)$ the derivative of $t\Lambda^{3/2}$
+is $\sqrt\Lambda(\Lambda-3/2)>0$ in the first branch. At its right
+endpoint $250\cdot10^{-3}\cdot 8^{3/2}>B_*$, so the minimum selects
+$L$. Thus $\mathcal F_q$ is continuous and nondecreasing in each
+argument. If $R\to\infty$ in $\mu$-probability, then
+$w\ge b\,\mu(R>(1+b)^2)$ for every $b>0$, so the estimate eventually
+uses the density-only branch. The small-excess branch also gives
+a two-sided estimate on the kinetic ratio
+(Corollary~\ref{cor:stability}).
+
+\begin{theorem}[Obstruction to a larger kinetic exponent]\label{thm:power}
+For $q=2$ there is a sequence of pure states, each with definite
+finite particle number $N_j$ and with $N_j\to\infty$, such that
+$w\downarrow0$, $u=o(w^b)$ for every fixed $b>0$, and
+\[
+ -E_{\rm ind}/I-C_D\ge \frac{1}{250}\sqrt w .
+\]
+\end{theorem}
+
+Thus the kinetic power in \eqref{eq:main} is sharp up to logarithms
+in the regime of negligible density variation. We do not know whether
+the logarithmic factor is necessary, or whether the power of $u$ is
+optimal. Theorem~\ref{thm:local} below gives a version in physical balls,
+so a region with large kinetic excess need not determine the whole bound.
+
+\subsection{Relation to other estimates}
+The revised Physics Commons problem \cite{PC} uses the tail variable
+in \eqref{eq:parameters}. Ruogu Li \cite{Li} gave a counterexample
+to the earlier probability-only formulation and proved the existence
+of a uniform modulus tending to $C_D$ under $u+w\to0$. We use that
+choice of variables and adapt Li's positive compensation for the
+Coulomb integral. Our estimates are quantitative at finite scales
+and include the converse in Theorem~\ref{thm:power}.
+Two different exponents enter here. Li's counterexample rules out
+replacing $\sqrt R$ in the \emph{tail condition} by $R^p$ for
+$p<1/2$. Theorem~\ref{thm:power} fixes that condition and concerns
+the power of $w$ in the \emph{energy error}.
+No improvement of the universal density-only constant is asserted.
+
+The relationship between occupation defects and the error of the
+Hartree--Fock approximation is classical in the correlation estimates
+of Graf and Solovej \cite{GS}, Bach, Kn\"orr and Menge \cite{BKM},
+and in the positive-temperature comparison of Seiringer \cite{Sei}.
+For a fixed Fermi sea, relative kinetic energy controls density
+perturbations through the positive-density Lieb--Thirring inequality
+\cite{FLLS}. Our comparison uses the distance-weighted occupation defect relative
+to a spatially truncated, sharp Fermi ball. A particle--hole transfer
+is estimated on whichever side of the surface pays for the momentum
+volume on the other side. At long length scales a commutator retains
+the small variance of the reference gas. At short scales normal ordering
+keeps the integrand locally integrable. These are estimates on prescribed
+states. The lower example uses explicit paired orbitals to test the power on a family of pure states.
+
+\input{states}
+\input{levels}
+\input{momentum}
+\input{transfer}
+\input{windows}
+\input{integral}
+\input{sharpness}
+\input{local}
+\input{discussion}
+\input{bounds}
+\input{references}
+\end{document}

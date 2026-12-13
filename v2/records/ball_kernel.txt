@@ -1,0 +1,2 @@
+unit diameter law, mean surface and seven overlap integrals PASS
+max absolute quadrature error 1.784e-13

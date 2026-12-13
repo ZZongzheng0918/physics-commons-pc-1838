@@ -1,0 +1,2 @@
+Gaussian identity, B_*, reference moment and normalized overlap PASS
+B_* = 4.836798304625, variance coefficient = 0.299206710301

@@ -1,0 +1,97 @@
+\section{Integrated Coulomb bound}\label{sec:coulomb}
+
+Write $f_{r,z}(x)=\exp(-|x-z|^2/(2r^2))$. Gaussian integration gives
+\begin{equation}\label{eq:gaussian}
+ \frac1{|x-y|}=\frac1{\pi^2}\int_0^\infty\int_{\R^3}
+ f_{r,z}(x)f_{r,z}(y)\,dz\,\frac{dr}{r^5}.
+\end{equation}
+Indeed the inner integral is $\pi^{3/2}r^3 e^{-|x-y|^2/(4r^2)}$.
+We adapt the compensation in \cite[Sec.~1]{Li} to these smooth windows.
+Let $g_0(v)=2v^2/(1+v)$ for $v\ge0$, and at a fixed density level let
+\[
+ S_0=V^{-1}\int f(y)g_0(V b(y))\,dy,\qquad
+ H=F-m_1^2+S_0=\sigma^2-m_2+S_0 .
+\]
+The second equality follows by separating the diagonal of $N_f^2$.
+Since $g_0'=2-2/(1+v)^2$ and $g_0''=4/(1+v)^3$,
+Jensen with probability density $f/V$ gives $S_0\ge g_0(m_1)\ge\min(m_1,m_1^2)$.
+Since $m_2\le m_1$, both forms together imply $H\ge0$.
+
+In physical variables the integrated compensator equals $B_* I$, where
+\[
+ B_*=\frac{1}{2\pi^2}\int_0^\infty g_0(c r^3)r^{-5}\,dr=\frac{8\pi}{3\sqrt3}.
+\]
+To see this, integrate over centers first, then rescale the radius by
+$\rho(y)^{1/3}$ where $\rho(y)>0$. The integrand before the factor $r^{-5}$ is $O(r^6)$ at zero
+and $O(r^3)$ at infinity. The substitution $s=c^{1/3}r$ uses
+$\int_0^\infty s/(1+s^3)\,ds=2\pi/(3\sqrt3)$ by partial fractions.
+Apply Tonelli separately to the nonnegative pair, Hartree and
+compensation contributions, all with finite integrals. In particular
+the nonnegativity of $H$ already gives the universal bound with
+$B_*$ for every position law in the definition of admissibility.
+
+Under dilation, $Vb$ and the window weights are unchanged. At each physical center of positive
+density the levels for which its dilate is in $G_\ell$ have length
+$\delta$. The measure $dx\,dr_{\rm phys}/r_{\rm phys}^5$ becomes
+$a^{1/3}dz\,dr/r^5$ with $z=a^{1/3}x$ and $r=a^{1/3}r_{\rm phys}$.
+Dropping zero-density centers and the upper tail only after compensation gives
+\begin{equation}\label{eq:comp}
+ \frac{E_{\rm ind}}I+B_*\ge\frac1{2\pi^2}
+ \int_0^{1/t}\av H\,\frac{dr}{r^5}.
+\end{equation}
+For the density-one reference, put
+$H_0=g_0(V)-\Tr[(\sqrt f P\sqrt f)^2]=g_0(V)-V_2+W$.
+It lies between zero and $2\min(V,V^2)$, by $0\le f\le1$ and the
+trace and operator norm bounds on $\sqrt f P\sqrt f$.
+By \eqref{eq:gaussian} and translation invariance,
+\begin{equation}\label{eq:reference}
+ \frac1{2\pi^2}\int_0^\infty H_0\,\frac{dr}{r^5}
+ = B_*-\frac q2\int\frac{|p_k(y)|^2}{|y|}\,dy=B_*-C_D.
+\end{equation}
+In momentum space the subtracted integral including its prefactor is
+$2\pi q(2\pi)^{-6}$ times the integral of $|p-p'|^{-2}$ over two
+balls of radius $k$. The latter is $4\pi^2 k^4$ since it equals
+\[
+ 4\pi |B_k|\int_0^{2k}
+ \left(1-\frac{3s}{4k}+\frac{s^3}{16k^3}\right)\,ds
+ =4\pi|B_k|\frac{3k}4 .
+\]
+
+\paragraph{Short radii, $0<r\le1/4$.}
+For $m_1\le2V$ use $|(g_0(v)-v^2)'|\le 2v$.
+For $m_1>2V$ use $H_0\le2V^2$ and $H\ge0$. Thus
+$H\ge H_0-4V|m_1-V|-(F_0-F)_+$. By
+\eqref{eq:local}--\eqref{eq:short} and $J\ge1$,
+\begin{align*}
+ H_0-\av H
+ &\le (76t+8\sqrt J X+2X^2)V^2+4\sqrt J XV^{3/2}\\
+ &\le t\sqrt\Lambda\,(650V^2+300V^{3/2}).
+\end{align*}
+Here $76=4\cdot6+2\cdot26$, and $t\sqrt\Lambda\le0.00289$.
+\paragraph{Long radii, $1/4<r\le1/t$.}
+Now use $|g_0'|\le2$ and \eqref{eq:long}. More precisely $S_0\ge g_0(m_1)$, so the density errors are
+$2|m_1-V|+|m_2-V_2|$, whose average is bounded by $21t\Lambda V$.
+Equations \eqref{eq:W} and \eqref{eq:leak} give
+\begin{align*}
+ H_0-\av H
+ &\le 21t\Lambda V+98tV_2+2\sqrt J XV+2\sqrt{JW}XV\\
+ &\le 82t\Lambda V+80t\sqrt\Lambda\,V^{3/2}/\sqrt{kr}.
+\end{align*}
+
+\paragraph{Conclusion.}
+The omitted reference tail costs at most $ct/\pi^2$.
+Integrating the two error bounds in \eqref{eq:comp}, and using
+$\int_{1/4}^{1/t}dr/r=\Lambda$, yields
+\begin{align*}
+ -E_{\rm ind}/I-C_D
+ &\le\frac{t}{2\pi^2}\left[
+ \left(\frac{650c^2}{32}+300c^{3/2}\right)\sqrt\Lambda
+ +328c\Lambda+\frac{80c^{3/2}}{\sqrt k}\Lambda^{3/2}+2c\right]\\
+ &\le t\left(1220\sqrt\Lambda+270\Lambda+
+ \frac{255}{\sqrt k}\Lambda^{3/2}+2\right)
+ \le \left(250+\frac{255}{\sqrt k}\right)t\Lambda^{3/2}.
+\end{align*}
+The last inequality uses $\Lambda\ge8$. Together with the density-only branch established in Section~1
+for any admissible $L$, this proves Theorem~\ref{thm:global}.
+The scalar checks and their analytic reductions are recorded
+in the supplementary material.
